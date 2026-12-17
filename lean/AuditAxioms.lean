@@ -1,0 +1,24 @@
+import MatthewsWinter
+
+#print axioms MatthewsWinter.Q.cauchy_schwarz_all_dim
+#print axioms MatthewsWinter.Q.schur_psd_all_dim
+#print axioms MatthewsWinter.dual_step1_drop_u_all_dim
+#print axioms MatthewsWinter.dual_step2_rank1_dominator_all_dim
+#print axioms MatthewsWinter.dual_gap_strictly_pos_all_dim
+#print axioms MatthewsWinter.primal_diag_sum_eq_one_all_dim
+#print axioms MatthewsWinter.primal_M_psd_all_dim
+#print axioms MatthewsWinter.primal_d_le_K_psd_all_dim
+#print axioms MatthewsWinter.primal_complementary_slackness_all_dim
+#print axioms MatthewsWinter.theta_strictly_gt_xc_all_dim
+#print axioms MatthewsWinter.primal_excess_eq_dual_delta_all_dim
+#print axioms MatthewsWinter.corrected_lower_bound_identity
+#print axioms MatthewsWinter.corrected_upper_bound_identity
+#print axioms MatthewsWinter.catalysis_threshold_iff_all_dim
+#print axioms MatthewsWinter.catalysis_boundary_impossibility
+#print axioms MatthewsWinter.cert1_d4_K2_feasible
+#print axioms MatthewsWinter.cert2_d4_K2_catalysis_Cmin2
+#print axioms MatthewsWinter.cert3_d4_K2_lemma7_refutation_Cmin3
+#print axioms MatthewsWinter.cert4_d4_K2_exact_integer_C112
+#print axioms MatthewsWinter.cert5_d5_K3_interior_c4_Cmin2
+#print axioms MatthewsWinter.cert6_d2_K3_rank0_obstruction
+#print axioms MatthewsWinter.cert7_d4_K2_full_saturation_c4

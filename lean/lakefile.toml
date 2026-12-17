@@ -1,0 +1,6 @@
+name = "matthews_winter_ppt"
+version = "0.1.0"
+defaultTargets = ["MatthewsWinter"]
+
+[[lean_lib]]
+name = "MatthewsWinter"
