@@ -13,13 +13,13 @@
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
 \theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
+\newtheorem{definition}{Definition}
 \theoremstyle{remark}
-\newtheorem{remark}[theorem]{Remark}
+\newtheorem{remark}{Remark}
 
 \DeclareMathOperator{\Tr}{Tr}
 \DeclareMathOperator{\rank}{rank}
@@ -35,7 +35,7 @@
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
 
-\title{\textbf{Complete Resolution of the Matthews-Winter Rank-One Conjecture for Pure-State PPT Entanglement Dilution and Exact Minimal Catalyst Dimension}}
+\title{\textbf{Complete Resolution of the Matthews-Winter Rank-One Conjecture for Pure-State PPT Entanglement Dilution and Exact Minimal Maximally Entangled Catalyst Dimension}}
 \author{Lluis Eriksson}
 \date{December 17, 2026}
 
@@ -43,23 +43,23 @@
 \maketitle
 
 \begin{abstract}
-We completely resolve Conjecture~16 of Matthews and Winter (\emph{Phys.\ Rev.\ A} \textbf{78}, 012317, 2008; arXiv:0801.4322v7) on deterministic bipartite pure-state entanglement dilution under positive-partial-transpose (PPT) operations across every maximally entangled source dimension $K \ge 2$, every Schmidt rank $d \ge 1$, and every pure target state $\rho_\lambda$.
-We prove unconditionally that the dual semidefinite program (SDP) value $T(K;\lambda)$ always equals the closed-form value $T_1(K;\lambda)$, via a two-step orthogonal block reduction of the dual matrix together with an explicit closed-form optimal primal matrix $M^*$ whose positive semidefiniteness reduces to a one-line Schur-complement normalization identity.
-Our analysis completely characterizes the dual optimal set in every dimension regime: for $d > K$, the dual optimizer is unique and has exact rank~$1$; for $d = K$, the dual optimal set is a one-parameter ray of rank-$0$ and rank-$1$ matrices; and for $d < K$, we uncover a subtle boundary correction in which the unique dual optimizer is the rank-$0$ zero matrix $Z^* = 0$ (so strict $\rank(Z) = 1$ attainment fails when $d < K$, whereas $\rank(Z) \le 1$ attainment holds unconditionally for all $d \ge 1, K \ge 2$).
-As direct consequences, we construct explicit closed-form CPTP PPT-preserving dilution channels whenever $T(K;\lambda) \le 1$, establish the exact one-shot PPT entanglement cost $E^{(1)}_{\PPT}(\rho_\lambda)$, and refute the upper bound claimed in Matthews-Winter Lemma~7, replacing it with the tight universal envelope
+We resolve Conjecture~19 of Matthews and Winter (\emph{Phys.\ Rev.\ A} \textbf{78}, 012317, 2008; arXiv:0801.4322v2) on deterministic bipartite pure-state entanglement dilution under positive-partial-transpose (PPT) operations across every maximally entangled source dimension $K \ge 2$, every Schmidt rank $d \ge 1$, and every pure target state $\rho_\lambda$.
+Working on the compressed positive Schmidt support $\C^d \otimes \C^d$, we prove via a two-step orthogonal block reduction of the dual semidefinite program (SDP) matrix and an explicit closed-form optimal primal matrix $M^*$ (whose positive semidefiniteness reduces to a one-line Schur-complement normalization identity) that the dual SDP optimum is always attained at $\rank(Z^*) \le 1$ and equals the closed-form value $T_1(K;\lambda)$ (extended to $d \le K$ by its rank-$1$ supremum $(K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1)$).
+We completely classify the positive-support dual optimal set in every regime: for $d > K$, Conjecture~19 holds strictly with a unique dual optimizer $Z^*$ of exact rank~$1$; for $d = K$, the dual optimal set is a closed line segment containing rank-$0$ and rank-$1$ optimizers; and for $d < K$, the unrestricted exact rank-$1$ attainment claim fails, because the unique dual optimizer is the rank-$0$ zero matrix $Z^* = 0$ while $T(K;\lambda)$ is only approached as a supremum along rank-$1$ matrices $Z \to 0$.
+As direct consequences, we construct explicit closed-form CPTP PPT-preserving dilution channels whenever $T(K;\lambda) \le 1$, show that the exact one-shot PPT entanglement cost for any entangled pure state ($d \ge 2$) reduces to testing at most two source ranks $K \in \{\lceil 2^{S_{1/2}(\lambda)} \rceil,\, \lceil 2^{S_{1/2}(\lambda)} \rceil + 1\}$, and refute the false upper bound stated in Matthews-Winter Lemma~10, replacing it with the explicit affine universal envelope
 \[
 \max\!\left(\frac{K\,2^{S_{1/2}(\lambda)} - 1}{K^2 - 1},\, \frac{2^{S_{1/2}(\lambda)} - 1}{K - 1}\right)
 \;\le\; T(K;\lambda) \;\le\;
 \frac{(K+1)\,2^{S_{1/2}(\lambda)} - 2}{K^2 - 1},
 \]
-which simultaneously repairs Matthews-Winter Corollary~12 unconditionally.
-Finally, we prove an exact threshold scaling law $c^*(CK;\lambda \otimes u_C) = C\,c^*(K;\lambda)$ and catalyst invariance $\delta(CK;\lambda \otimes u_C) = \delta(K;\lambda)$ for all $C \ge 1$ and $d > K \ge 2$, sharpening Matthews-Winter Theorem~18 from asymptotic existence to the exact minimal maximally entangled catalyst dimension
+which also supplies an unconditional proof of Matthews-Winter Corollary~15.
+Finally, we prove the exact threshold scaling law $c^*(CK;\lambda \otimes u_C) = C\,c^*(K;\lambda)$ and catalyst invariance $\delta(CK;\lambda \otimes u_C) = \delta(K;\lambda)$ for all $C \ge 1$ and $d > K \ge 2$, sharpening Matthews-Winter Theorem~21 from asymptotic existence to the exact minimal maximally entangled catalyst dimension
 \[
 C_{\min}(K;\lambda) = \max\!\left(1,\, \left\lceil \frac{\delta(K;\lambda)}{K - 2^{S_{1/2}(\lambda)}} \right\rceil\right)
 \qquad (2^{S_{1/2}(\lambda)} < K),
 \]
-proving impossibility for all finite $C$ when $2^{S_{1/2}(\lambda)} \ge K$ (with $\rho_\lambda \neq \Phi_K$), and establishing exact $\Theta((K - 2^{S_{1/2}(\lambda)})^{-1})$ catalyst-dimension divergence as $2^{S_{1/2}(\lambda)} \uparrow K$.
-All algebraic, Cauchy-Schwarz/Schur, complementary-slackness, universal-bound, catalysis-threshold, and seven exact rational certificate arguments are formally verified over $\Q$ in pure-\texttt{Init} Lean~4.36.0 (22 audited theorems depending exclusively on the standard Lean axioms \texttt{propext} and \texttt{Quot.sound}), complemented by zero-float exact rational channel verification and 50-digit \texttt{mpmath} checks.
+proving impossibility for all finite $C$ when $2^{S_{1/2}(\lambda)} \ge K$ (with $\rho_\lambda \neq \Phi_K$), and establishing exact $\Theta((K - 2^{S_{1/2}(\lambda)})^{-1})$ divergence along every fixed-rank family approaching $2^{S_{1/2}(\lambda)} \uparrow K$ with uniformly bounded minimum Schmidt coefficient $\lambda_1 \ge \eta > 0$ (while showing that this nondegeneracy hypothesis is essential).
+Key algebraic and rational-arithmetic components of the proofs are mechanized over a constructive ordered rational field $\Q$ in pure-\texttt{Init} Lean~4.36.0 (24 audited declarations depending exclusively on \texttt{propext} and \texttt{Quot.sound}), complemented by zero-float exact rational channel checks and 80-digit working-precision \texttt{mpmath} verification.
 \end{abstract}
 
 \section{Introduction}
@@ -70,62 +70,63 @@ For bipartite pure states, Nielsen's majorization theorem~\cite{Nielsen1999} giv
 By contrast, deterministic PPT convertibility $\rho_\mu \xrightarrow{\PPT} \rho_\lambda$ strictly enlarges the accessible state space and permits Schmidt-rank increase.
 In a foundational 2008 study, Matthews and Winter~\cite{MatthewsWinter2008} formulated deterministic pure-state PPT entanglement dilution $\Phi_K \xrightarrow{\PPT} \rho_\lambda$ from a $K \times K$ maximally entangled state $\Phi_K$ to a pure target state $\rho_\lambda$ of Schmidt rank $d$ as a semidefinite program (SDP) with optimal value $T(K;\lambda)$, proving that $\Phi_K \xrightarrow{\PPT} \rho_\lambda$ holds if and only if $T(K;\lambda) \le 1$.
 
-Matthews and Winter further showed that restricting the dual SDP matrix $Z$ to have rank~$1$ yields an explicit closed-form value $T_1(K;\lambda)$ governed by a single integer threshold index $c^* \in \{1 + d - K, \dots, d\}$ (Theorem~10 of~\cite{MatthewsWinter2008}).
-They established $T(2;\lambda) = T_1(2;\lambda)$ for Schmidt rank $d = 3$ (Proposition~14 and Theorem~15 of~\cite{MatthewsWinter2008}) and, guided by numerical tests, posed their primary open problem, Conjecture~16 of~\cite{MatthewsWinter2008}: that the dual optimum is always attained by a rank-$1$ dual matrix, so that $T(K;\lambda) = T_1(K;\lambda)$ in all dimensions.
-Subsequent literature on one-shot and exact PPT entanglement manipulation~\cite{RegulaFangWang2019,WangWilde2020PRL,WangWilde2023PRA,ZhuWang2026,MeleSenLami2026} has underscored the importance of exact SDP characterizations and R\'enyi-$1/2$ entropy monotones, yet Conjecture~16 and the quantitative dimension required for maximally entangled PPT catalysis remained open for all $d \ge 4$ and $K \ge 2$.
+Matthews and Winter further showed that restricting the dual SDP matrix $Z$ to have exact rank~$1$ yields an explicit closed-form value $T_1(K;\lambda)$ governed by a single integer threshold index $c^* \in \{1 + d - K, \dots, d\}$ (Theorem~13 of~\cite{MatthewsWinter2008}; all result numbers from~\cite{MatthewsWinter2008} refer to the journal-version manuscript \texttt{arXiv:0801.4322v2}).
+They established $T(2;\lambda) = T_1(2;\lambda)$ for Schmidt rank $d = 3$ (Proposition~17 and Theorem~18 of~\cite{MatthewsWinter2008}) and, guided by numerical tests, posed Conjecture~19 of~\cite{MatthewsWinter2008}: that the dual optimum is always attained by a rank-$1$ dual matrix, so that $T(K;\lambda) = T_1(K;\lambda)$.
+Subsequent work on one-shot and exact PPT entanglement manipulation~\cite{RegulaFangWang2019,WangWilde2020PRL,WangWilde2023PRA,ZhuWang2026,MeleSenLami2026} has highlighted the central role of exact SDP characterizations and R\'enyi-$1/2$ entropy monotones.
+Nevertheless, Conjecture~19 remained open in general beyond the trivial LOCC regime $d \le K$, the full-saturation regime $c^* = d$ (Corollary~15 of~\cite{MatthewsWinter2008}, whose supporting proof relied on an erroneous Lemma~10), and the $d = 3, K = 2$ case (Proposition~17 and Theorem~18 of~\cite{MatthewsWinter2008}); likewise, the exact finite dimension required for maximally entangled PPT catalysis in Theorem~21 of~\cite{MatthewsWinter2008} had not been determined.
 
 \subsection{Summary of Main Results}
-We resolve Matthews-Winter Conjecture~16 completely and unconditionally in every dimension, construct explicit closed-form primal optima and PPT dilution channels, correct an overlooked error in Matthews-Winter Lemma~7 (repairing Corollary~12), and determine the exact minimal dimension of maximally entangled catalysts.
+We resolve Matthews-Winter Conjecture~19 completely on the positive Schmidt support, construct explicit closed-form primal optima and PPT dilution channels, refute the false upper bound in Matthews-Winter Lemma~10 (while supplying an unconditional proof of Corollary~15), and determine the exact minimal dimension of maximally entangled catalysts.
 Specifically:
 \begin{enumerate}
-  \item \textbf{All-Dimension Resolution and Complete Dual Classification (Theorem~\ref{thm:main-rank1}).}
-  For every integer $K \ge 2$, every Schmidt rank $d \ge 1$, and every pure state $\rho_\lambda$, we prove $T(K;\lambda) = T_1(K;\lambda)$ unconditionally (extending $T_1$ by its natural value $(K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1)$ for $d \le K$).
-  Furthermore, we classify the exact set of dual optimizers:
+  \item \textbf{Closed-Form Primal Optimum and Constructive PPT Channels (Theorem~\ref{thm:primal-channel}).}
+  For every $K \ge 2$, every Schmidt rank $d \ge 1$, and every pure state $\rho_\lambda$, we construct an explicit closed-form primal optimal matrix $M^* = \frac{1}{K^2 - 1}(\diag(d_1, \dots, d_d) - x x^T)$.
+  Its positive semidefiniteness reduces to the one-line Schur-complement normalization $\sum_{i=1}^d x_i^2 / d_i = 1$ for $d > K$ (giving $\rank(M^*) = d - 1$ and $\ker(M^*) = \operatorname{span}\{v^*\}$) and $\sum_{i=1}^d x_i^2 / d_i = d/K \le 1$ for $d \le K$ (strictly positive definite when $d < K$).
+  Whenever $T_1(K;\lambda) \le 1$, this yields an explicit closed-form prepared output density operator $G^*$ and a CPTP PPT-preserving channel $\Lambda_{K,\lambda}$ executing $\Phi_K \xrightarrow{\PPT} \rho_\lambda$.
+
+  \item \textbf{All-Dimension Resolution of Conjecture~19 and Complete Dual Classification (Theorem~\ref{thm:main-rank1}).}
+  Extending $T_1(K;\lambda)$ to $d \le K$ by $(K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1)$ (equivalently the supremum of the dual objective over rank-$1$ feasible points), we prove $T(K;\lambda) = T_1(K;\lambda)$ and $\rank(Z^*) \le 1$ attainment for all $d \ge 1$ and $K \ge 2$.
+  On the compressed positive Schmidt support $\C^d \otimes \C^d$, we classify the exact set of dual optimizers:
   \begin{itemize}
-    \item For $d > K$, there is a \emph{unique} dual optimizer $Z^* = \ketbra{\tilde{v}^*}{\tilde{v}^*}$ of exact rank~$1$, with strictly positive excess over the zero dual point.
-    \item For $d = K$, the dual optimal set is the compact ray $\{Z = \alpha^2 \ketbra{\tilde{w}}{\tilde{w}} : \alpha \in [0, x_1]\}$ containing rank-$0$ ($\alpha = 0$) and rank-$1$ ($\alpha \in (0, x_1]$) optimizers, all attaining $T(K;\lambda) = (K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1) \le 1$.
-    \item For $d < K$ (boundary correction), the \emph{unique} dual optimizer is the rank-$0$ zero matrix $Z^* = 0$: every nonzero rank-$1$ dual feasible matrix yields a strictly smaller objective value. Thus strict $\rank(Z) = 1$ attainment fails for $d < K$ (the optimum is only approached as a supremum along rank-$1$ matrices $Z \to 0$), while $\rank(Z) \le 1$ attainment holds unconditionally for all $d \ge 1, K \ge 2$.
+    \item For $d > K$, there is a \emph{unique} dual optimizer $Z^* = \ketbra{\tilde{v}^*}{\tilde{v}^*}$ of exact rank~$1$, establishing Conjecture~19 strictly throughout the Schmidt-rank-increasing regime.
+    \item For $d = K$, the dual optimal set is the closed line segment $\{Z = \alpha^2 \ketbra{\tilde{w}}{\tilde{w}} : \alpha \in [0, x_1]\}$ containing rank-$0$ ($\alpha = 0$) and rank-$1$ ($\alpha \in (0, x_1]$) optimizers, all attaining $T(K;\lambda) = (K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1) \le 1$.
+    \item For $d < K$, the unrestricted exact rank-$1$ attainment claim is \emph{false}: the \emph{unique} dual optimizer on the positive Schmidt support is the rank-$0$ zero matrix $Z^* = 0$, and every nonzero rank-$1$ dual feasible matrix yields a strictly smaller objective value (so $T(K;\lambda)$ is only attained as a supremum along rank-$1$ matrices $Z \to 0$).
   \end{itemize}
 
-  \item \textbf{Closed-Form Primal Optimum and Constructive PPT Channels (Theorem~\ref{thm:primal-channel}).}
-  We exhibit an explicit closed-form primal optimal matrix $M^* = \frac{1}{K^2 - 1}(\diag(d_1, \dots, d_d) - x x^T)$ in every dimension $d \ge 1, K \ge 2$.
-  Its positive semidefiniteness reduces to the one-line Schur-complement normalization $\sum_{i=1}^d x_i^2 / d_i = 1$ for $d > K$ (giving $\rank(M^*) = d - 1$ and $\ker(M^*) = \operatorname{span}\{v^*\}$) and $\sum_{i=1}^d x_i^2 / d_i = d/K \le 1$ for $d \le K$ (strictly positive definite when $d < K$).
-  Whenever $T(K;\lambda) \le 1$, this yields an explicit closed-form CPTP PPT-preserving channel $\Lambda_{K,\lambda}$ executing $\Phi_K \xrightarrow{\PPT} \rho_\lambda$.
-
-  \item \textbf{Exact One-Shot PPT Cost, Refutation of MW Lemma~7, and Repair of MW Corollary~12 (Theorem~\ref{thm:bounds-cost}).}
-  We establish the exact one-shot PPT entanglement cost $E^{(1)}_{\PPT}(\rho_\lambda)$ for every pure state.
-  We also uncover and refute a false inequality in Matthews-Winter Lemma~7~\cite{MatthewsWinter2008}, which stated $T(K;\lambda) \le (2^{S_{1/2}(\lambda)} - 1)/(K - 1)$ even though the feasible point in their own proof evaluates to $2^{S_{1/2}(\lambda)}/(K - 1)$.
-  We prove the tight universal envelope
+  \item \textbf{Exact One-Shot PPT Cost, Refutation of MW Lemma~10, and Unconditional Proof of MW Corollary~15 (Theorem~\ref{thm:bounds-cost}).}
+  We prove the explicit affine universal two-sided bounds
   \[
   \max\!\left(\frac{K\,2^{S_{1/2}(\lambda)} - 1}{K^2 - 1},\, \frac{2^{S_{1/2}(\lambda)} - 1}{K - 1}\right)
   \;\le\; T(K;\lambda) \;\le\;
-  \frac{(K+1)\,2^{S_{1/2}(\lambda)} - 2}{K^2 - 1},
+  \frac{(K+1)\,2^{S_{1/2}(\lambda)} - 2}{K^2 - 1}.
   \]
-  which strictly sharpens $2^{S_{1/2}(\lambda)}/(K - 1)$ by $2/(K^2 - 1)$, and we repair Matthews-Winter Corollary~12 (and the $c^* = 3$ branch of Proposition~14), whose original proofs relied on Lemma~7, unconditionally via Theorem~\ref{thm:main-rank1}.
+  This refutes the false upper bound $T(K;\lambda) \le (2^{S_{1/2}(\lambda)} - 1)/(K - 1)$ stated in Matthews-Winter Lemma~10 (which is in fact a universal \emph{lower} bound, while their own primal feasible point evaluates to $2^{S_{1/2}(\lambda)}/(K - 1)$, strictly larger than our affine upper bound by $2/(K^2 - 1)$), provides an unconditional proof of Matthews-Winter Corollary~15 (and the $c^* = 3$ branch of Proposition~17), and narrows the exact one-shot PPT entanglement cost for every entangled pure state ($d \ge 2$) to at most two candidate source ranks $K \in \{\lceil 2^{S_{1/2}(\lambda)} \rceil,\, \lceil 2^{S_{1/2}(\lambda)} \rceil + 1\}$.
 
-  \item \textbf{Exact Minimal Catalyst Dimension (Theorem~\ref{thm:catalysis}).}
-  Matthews-Winter Theorem~18 proved asymptotically that $\Phi_C \otimes \Phi_K \xrightarrow{\PPT} \Phi_C \otimes \rho_\lambda$ (for $\rho_\lambda \neq \Phi_K$) holds for some sufficiently large $C$ if and only if $S_{1/2}(\lambda) < \log_2 K$.
-  By proving the scaling law $c^*(CK; \lambda \otimes u_C) = C\,c^*(K; \lambda)$ together with the invariance $\delta(CK; \lambda \otimes u_C) = \delta(K;\lambda)$ for all $C \ge 1$ and $d > K \ge 2$, we obtain
+  \item \textbf{Exact Minimal Maximally Entangled Catalyst Dimension (Theorem~\ref{thm:catalysis}).}
+  Matthews-Winter Theorem~21 showed asymptotically that $\Phi_C \otimes \Phi_K \xrightarrow{\PPT} \Phi_C \otimes \rho_\lambda$ (for $\rho_\lambda \neq \Phi_K$) holds for some sufficiently large $C$ if and only if $S_{1/2}(\lambda) < \log_2 K$.
+  By proving the scaling law $c^*(CK; \lambda \otimes u_C) = C\,c^*(K; \lambda)$ and invariance $\delta(CK; \lambda \otimes u_C) = \delta(K;\lambda)$ for all $C \ge 1$ and $d > K \ge 2$, we obtain
   \[
   T(CK; \lambda \otimes u_C) = \frac{C^2 K\,2^{S_{1/2}(\lambda)} - 1 + C K\,\delta(K;\lambda)}{C^2 K^2 - 1},
   \]
   showing that catalytic dilution with $\Phi_C$ is feasible if and only if $C(K - 2^{S_{1/2}(\lambda)}) \ge \delta(K;\lambda)$.
-  This yields the exact minimal catalyst dimension $C_{\min}(K;\lambda)$, rules out all finite $C$ when $2^{S_{1/2}(\lambda)} \ge K$ and $\rho_\lambda \neq \Phi_K$, and proves exact $\Theta((K - 2^{S_{1/2}(\lambda)})^{-1})$ divergence as $2^{S_{1/2}(\lambda)} \uparrow K$.
-  (The distinct general-state catalytic problem in Conjecture~19 of~\cite{MatthewsWinter2008}, allowing arbitrary non-maximally-entangled pure catalysts $\rho_\xi$ and arbitrary initial states $\rho_\mu$, remains outside the scope of this work.)
+  This gives the exact minimal maximally entangled catalyst dimension $C_{\min}(K;\lambda)$, rules out all finite $C$ when $2^{S_{1/2}(\lambda)} \ge K$ and $\rho_\lambda \neq \Phi_K$, and establishes exact $\Theta((K - 2^{S_{1/2}(\lambda)})^{-1})$ divergence along any fixed-rank family approaching $2^{S_{1/2}(\lambda)} \uparrow K$ with uniformly bounded minimum Schmidt coefficient $\lambda_1 \ge \eta > 0$ (while Remark~\ref{rem:bounded-cat-family} exhibits a fixed-rank degenerate family with $\lambda_1 \to 0$ and $C_{\min} = 2$ throughout).
+  (The distinct general-state catalytic problem in Conjecture~22 of~\cite{MatthewsWinter2008}, allowing arbitrary non-maximally-entangled pure catalysts $\rho_\xi$ and arbitrary initial states $\rho_\mu$, lies outside the scope of this work.)
 \end{enumerate}
 
 The paper is organized as follows.
-Section~\ref{sec:setup} recalls the Matthews-Winter primal and dual SDPs, treats the boundary cases $K = 1$ and $d = 1$, and proves ambient-dimension invariance.
+Section~\ref{sec:setup} recalls the Matthews-Winter primal and dual SDPs, treats the boundary cases $K = 1$ and $d = 1$, and clarifies the effect of zero-padding.
 Section~\ref{sec:main-proofs} proves Theorems~\ref{thm:primal-channel}, \ref{thm:main-rank1}, and~\ref{thm:bounds-cost}.
-Section~\ref{sec:catalysis} establishes the exact catalysis scaling identity and minimal catalyst dimension formula (Theorem~\ref{thm:catalysis}).
-Section~\ref{sec:verification} summarizes our four-layer computational and formal verification pipeline (including an honest Lean~4.36.0 scope table), and Appendix~\ref{app:certificates} presents all seven exact rational certificates in self-contained form.
+Section~\ref{sec:catalysis} establishes the exact catalysis scaling law and minimal maximally entangled catalyst dimension formula (Theorem~\ref{thm:catalysis}).
+Section~\ref{sec:verification} describes our four-layer computational and formal verification suite (including an explicit Lean~4.36.0 scope table), and Appendix~\ref{app:certificates} presents all seven exact rational certificates in self-contained form.
 
 \section{Preliminaries and Problem Formulation}
 \label{sec:setup}
 
+Throughout this paper, all theorem, lemma, proposition, corollary, and conjecture numbers cited from Matthews and Winter~\cite{MatthewsWinter2008} follow the journal-version manuscript \texttt{arXiv:0801.4322v2}.
+
 Let $\mathcal{H}_A \cong \mathcal{H}_B \cong \C^N$ be finite-dimensional Hilbert spaces.
 A pure bipartite state $\rho_\lambda = \ketbra{\psi_\lambda}{\psi_\lambda}$ on $\mathcal{H}_A \otimes \mathcal{H}_B$ with Schmidt decomposition $\ket{\psi_\lambda} = \sum_{i=1}^d x_i \ket{i}_A \ket{i}_B$ is uniquely determined up to local unitaries by its sorted strictly positive Schmidt amplitudes $0 < x_1 \le x_2 \le \dots \le x_d$ with $\lambda_i = x_i^2 > 0$ and $\sum_{i=1}^d \lambda_i = \sum_{i=1}^d x_i^2 = 1$, where $d = \rank(\Tr_B \rho_\lambda) \ge 1$ is the Schmidt rank.
-Throughout, logarithms are base~$2$, so the R\'enyi-$1/2$ entanglement entropy satisfies $2^{S_{1/2}(\lambda)} = \bigl(\sum_{i=1}^d x_i\bigr)^2$.
+All logarithms are base~$2$, so the R\'enyi-$1/2$ entanglement entropy satisfies $2^{S_{1/2}(\lambda)} = \bigl(\sum_{i=1}^d x_i\bigr)^2$.
 We denote by $\Phi_K = \ketbra{\phi_K}{\phi_K}$ the maximally entangled state of Schmidt rank $K \ge 1$, where $\ket{\phi_K} = K^{-1/2}\sum_{k=1}^K \ket{k}\ket{k}$, and by $u_C = (1/C, \dots, 1/C)$ the uniform distribution on $C$ outcomes.
 A linear map $\Lambda$ on bipartite operators is a \emph{PPT operation} (or PPT-preserving channel) if it is completely positive, trace preserving (CPTP), and its partial-transpose composition $\tau \mapsto (\Lambda(\tau^\pt))^\pt$ is also completely positive, where $(\cdot)^\pt$ denotes the partial transpose on subsystem~$B$ in the Schmidt basis.
 
@@ -136,24 +137,24 @@ For $d = 1$ and any $K \ge 1$, $\rho_\lambda$ is a product state and the constan
 The Matthews-Winter SDP is therefore formulated for $K \ge 2$ (where $K^2 - 1 > 0$), and $d = 1, K \ge 2$ sits directly inside the $d < K$ case of Theorems~\ref{thm:primal-channel} and~\ref{thm:main-rank1}.
 \end{remark}
 
-For $K \ge 2$ and $\rho_\lambda$ of Schmidt rank $d \ge 1$, define the mutually orthogonal symmetric and antisymmetric projectors on $\C^d \otimes \C^d$:
+For $K \ge 2$ and $\rho_\lambda$ supported on its positive Schmidt space $\C^d \otimes \C^d$ ($d \ge 1$), define the mutually orthogonal symmetric and antisymmetric projectors:
 \begin{align*}
 \sigma_{ii} &= \ketbra{ii}{ii} \qquad (1 \le i \le d), \\
 \sigma_{ij} &= \frac{1}{2}(\ket{ij} + \ket{ji})(\bra{ij} + \bra{ji}),
 \qquad
 \alpha_{ij} = \frac{1}{2}(\ket{ij} - \ket{ji})(\bra{ij} - \bra{ji})
-\qquad (i > j).
+\qquad (1 \le j < i \le d).
 \end{align*}
 Their partial transposes on subsystem~$B$ are
 \begin{equation}
 \label{eq:pt-basis}
 \begin{aligned}
 \sigma_{ii}^\pt &= \ketbra{ii}{ii} \qquad (1 \le i \le d), \\
-\sigma_{ij}^\pt &= \frac{1}{2}\bigl(\ketbra{ij}{ij} + \ketbra{ji}{ji} + \ketbra{ii}{jj} + \ketbra{jj}{ii}\bigr) \qquad (i > j), \\
-\alpha_{ij}^\pt &= \frac{1}{2}\bigl(\ketbra{ij}{ij} + \ketbra{ji}{ji} - \ketbra{ii}{jj} - \ketbra{jj}{ii}\bigr) \qquad (i > j).
+\sigma_{ij}^\pt &= \frac{1}{2}\bigl(\ketbra{ij}{ij} + \ketbra{ji}{ji} + \ketbra{ii}{jj} + \ketbra{jj}{ii}\bigr) \qquad (1 \le j < i \le d), \\
+\alpha_{ij}^\pt &= \frac{1}{2}\bigl(\ketbra{ij}{ij} + \ketbra{ji}{ji} - \ketbra{ii}{jj} - \ketbra{jj}{ii}\bigr) \qquad (1 \le j < i \le d).
 \end{aligned}
 \end{equation}
-By Lemma~5 and Propositions~6 and~8 of~\cite{MatthewsWinter2008}, $\Phi_K \xrightarrow{\PPT} \rho_\lambda$ holds if and only if $T(K;\lambda) \le 1$, where $T(K;\lambda)$ is the common optimal value of the strictly feasible primal-dual SDP pair
+By Lemma~8 and Propositions~9 and~11 of~\cite{MatthewsWinter2008}, $\Phi_K \xrightarrow{\PPT} \rho_\lambda$ holds if and only if $T(K;\lambda) \le 1$, where $T(K;\lambda)$ is the common optimal value of the strictly feasible primal-dual SDP pair
 \begin{align}
 T(K;\lambda)
 &= \min \left\{
@@ -184,7 +185,7 @@ P(s,a) := \sum_{i \ge j} s_{ij} \sigma_{ij}^\pt + \sum_{i > j} a_{ij} \alpha_{ij
 \qquad
 Z(\mu,t) := \sum_{i \ge j} \mu_{ij} \sigma_{ij}^\pt + \sum_{i > j} t_{ij} \alpha_{ij}^\pt.
 \end{equation}
-Strong duality holds because $s_{ij} = a_{ij} = 2$ and $\mu_{ij} = t_{ij} = 0$ are strictly feasible for~\eqref{eq:primal-sdp} and~\eqref{eq:dual-sdp}, respectively.
+Strong duality and dual attainment hold by Slater's condition: the primal point $s_{ij} = a_{ij} = 2$ obeys every strict lower bound ($x_i x_j/(K-1) \le 1 < 2$) with $P(2, 2) = 2 I_{d^2} \succ 0$, and the dual point $\mu_{ij} = t_{ij} = 1/2$ obeys every strict upper bound ($1/2 < 1$) with $Z(1/2, 1/2) = \frac{1}{2} I_{d^2} \succ 0$.
 
 From~\eqref{eq:pt-basis}, every Hermitian operator in the span of $\{\sigma_{ij}^\pt, \alpha_{ij}^\pt\}$ decomposes as an orthogonal direct sum between the $d$-dimensional maximally correlated subspace $\mathcal{D} := \operatorname{span}\{\ket{ii} : 1 \le i \le d\}$ and the $\binom{d}{2}$ two-dimensional subspaces $\mathcal{E}_{ij} := \operatorname{span}\{\ket{ij}, \ket{ji}\}$ ($i > j$):
 \begin{align}
@@ -196,37 +197,43 @@ Z(\mu,t) &= W(\mu,t) \;\oplus\; \bigoplus_{i > j} \frac{\mu_{ij} + t_{ij}}{2}\bi
 \end{align}
 where $M(s,a)$ and $W(\mu,t)$ are real symmetric $d \times d$ matrices on $\mathcal{D}$ with entries
 \begin{align}
-M_{ii} &= s_{ii}, & M_{ij} = M_{ji} &= \frac{s_{ij} - a_{ij}}{2} \quad (i > j),
+M_{ii} &= s_{ii}, & M_{ij} = M_{ji} &= \frac{s_{ij} - a_{ij}}{2} \quad (1 \le j < i \le d),
 \label{eq:M-entries}
 \\
-W_{ii} &= \mu_{ii}, & W_{ij} = W_{ji} &= \frac{\mu_{ij} - t_{ij}}{2} \quad (i > j).
+W_{ii} &= \mu_{ii}, & W_{ij} = W_{ji} &= \frac{\mu_{ij} - t_{ij}}{2} \quad (1 \le j < i \le d).
 \label{eq:W-entries}
 \end{align}
 In the primal SDP, $s_{ij} + a_{ij} > 0$ is automatic from the lower bounds in~\eqref{eq:primal-sdp}, so $P(s,a) \succeq 0$ is equivalent to $M(s,a) \succeq 0$.
 In the dual SDP, setting $u_{ij} := (\mu_{ij} + t_{ij})/2$ for $i > j$ gives the linear bijection
 \begin{equation}
 \label{eq:mu-t-from-W-u}
-\mu_{ii} = W_{ii}, \qquad \mu_{ij} = u_{ij} + W_{ij}, \qquad t_{ij} = u_{ij} - W_{ij} \qquad (i > j),
+\mu_{ii} = W_{ii}, \qquad \mu_{ij} = u_{ij} + W_{ij}, \qquad t_{ij} = u_{ij} - W_{ij} \qquad (1 \le j < i \le d),
 \end{equation}
 under which $Z(\mu,t) \succeq 0$ is equivalent to $W \succeq 0$ and $u_{ij} \ge 0$ ($i > j$), while the box constraints $\mu_{ij}, t_{ij} \le 1$ become
 \begin{equation}
 \label{eq:dual-box-Wu}
 W_{ii} \le 1 \quad (1 \le i \le d),
 \qquad
-u_{ij} + |W_{ij}| \le 1 \quad (i > j).
+u_{ij} + |W_{ij}| \le 1 \quad (1 \le j < i \le d).
 \end{equation}
 
-\begin{proposition}[Ambient-dimension / zero-padding invariance]
+\begin{proposition}[Value invariance under zero-padding and positive-support restriction]
 \label{prop:zero-padding}
-If $\rho_\lambda$ is embedded in $\C^N \otimes \C^N$ with $N > d$ by appending $N - d$ zero Schmidt amplitudes $x_{d+1} = \dots = x_N = 0$, the SDP optimal value $T(K;\lambda)$ and its dual rank structure are invariant and depend solely on the strictly positive Schmidt vector $(x_1, \dots, x_d)$.
+If $\rho_\lambda$ is embedded in $\C^N \otimes \C^N$ with $N > d$ by appending $N - d$ zero Schmidt amplitudes $x_{d+1} = \dots = x_N = 0$, then:
+\begin{enumerate}
+  \item The optimal SDP value $T(K;\lambda)$ is invariant and depends solely on the strictly positive Schmidt vector $(x_1, \dots, x_d)$.
+  \item Every dual optimizer $Z^*$ on the compressed positive support $\C^d \otimes \C^d$ extends by zeros on $(\C^d \otimes \C^d)^\perp$ to a dual optimizer on $\C^N \otimes \C^N$ of the same rank.
+\end{enumerate}
+However, the \emph{full} dual optimal set and its set of attained ranks are not invariant under zero-padding: any feasible positive block supported on the zero-amplitude indices contributes zero to the dual objective and yields additional dual optimizers of higher rank (for example, padding $K = 3, d = 2, x = (3/5, 4/5)$ to $x' = (3/5, 4/5, 0)$ makes $Z' = \ketbra{33}{33}$ an optimal rank-$1$ dual matrix on $\C^3 \otimes \C^3$, even though $Z^* = 0$ is the unique dual optimizer on the positive support $\C^2 \otimes \C^2$).
+Accordingly, following Section~III of~\cite{MatthewsWinter2008}, the uniqueness and dual-rank classification in Theorem~\ref{thm:main-rank1} apply on the compressed positive Schmidt support $\C^d \otimes \C^d$.
 \end{proposition}
 \begin{proof}
-In~\eqref{eq:primal-sdp} over $N \times N$ indices, every lower bound involving an index $> d$ is $0$.
+In~\eqref{eq:primal-sdp} over $N \times N$ indices, every lower bound involving an index $> d$ vanishes.
 Extending any $d$-dimensional feasible $(s,a)$ by zeros on indices with $\max(i,j) > d$ preserves $M \succeq 0$ and the objective; conversely, restricting any $N$-dimensional feasible $(s,a)$ to $\{1,\dots,d\}$ preserves $M \succeq 0$ (as a principal submatrix) and cannot increase $\sum_{i \ge j} s_{ij} + \sum_{i > j} a_{ij}$ because $s_{ii} = M_{ii} \ge 0$ and $s_{ij} + a_{ij} \ge 0$.
-In~\eqref{eq:dual-sdp}, variables involving indices $> d$ carry coefficient $0$ in the objective, so zero-padding any $d$-dimensional optimal $Z^*$ on $(\C^d \otimes \C^d)^\perp$ preserves feasibility, rank, and optimality.
+In~\eqref{eq:dual-sdp}, variables involving indices $> d$ carry coefficient $0$ in the objective, so extending any $d$-dimensional optimal $Z^*$ by zeros preserves feasibility, rank, and optimality, while adding any feasible block supported on indices $> d$ preserves optimality while potentially increasing rank.
 \end{proof}
 
-\begin{definition}[Threshold index $c^*$, excess $\delta$, and rank-constrained value $T_1$]
+\begin{definition}[Threshold index $c^*$, excess $\delta$, and extended value $T_1$]
 \label{def:cstar-T1}
 Let $K \ge 2$ and $0 < x_1 \le \dots \le x_d$ with $\sum_{i=1}^d x_i^2 = 1$.
 For $1 \le c \le d$, set $A(c) := \sum_{i=1}^c x_i$ and $B(c) := \sum_{i=1}^c x_i^2$.
@@ -251,14 +258,17 @@ For $1 \le c \le d$, set $A(c) := \sum_{i=1}^c x_i$ and $B(c) := \sum_{i=1}^c x_
   \label{eq:T1-def}
   T_1(K;\lambda) := \frac{K\,2^{S_{1/2}(\lambda)} - 1}{K^2 - 1} + \frac{K\,\delta(K;\lambda)}{K^2 - 1}.
   \end{equation}
-  \item If $d \le K$, set $\delta(K;\lambda) := 0$ and define $T_1(K;\lambda) := \frac{K\,2^{S_{1/2}(\lambda)} - 1}{K^2 - 1}$.
+  \item If $d \le K$, set $\delta(K;\lambda) := 0$ and extend $T_1$ by
+  \[
+  T_1(K;\lambda) := \frac{K\,2^{S_{1/2}(\lambda)} - 1}{K^2 - 1}.
+  \]
 \end{itemize}
 \end{definition}
 
-Note that in Theorem~10 of~\cite{MatthewsWinter2008}, the closed-form formula~\eqref{eq:T1-def} is stated with $c \in \{1 + d - K, \dots, d - 1\}$, implicitly focusing on the Schmidt-rank-increasing regime $d > K$.
-Our Definition~\ref{def:cstar-T1} naturally covers all $d \ge 1$, and Theorem~\ref{thm:main-rank1} clarifies the exact behavior across all three regimes $d > K$, $d = K$, and $d < K$.
+In Theorem~13 of~\cite{MatthewsWinter2008}, the closed-form formula~\eqref{eq:T1-def} is stated for the rank-increasing regime $d > K$, where the index set $\{1 + d - K, \dots, d - 1\}$ is well-defined inside $\{1, \dots, d - 1\}$.
+Extending $T_1$ to $d \le K$ as in Definition~\ref{def:cstar-T1} matches the supremum of the dual objective over rank-$1$ dual feasible matrices (attained for $d = K$, unattained for $d < K$; see Theorem~\ref{thm:main-rank1}).
 
-\section{Resolution of Conjecture 16, Constructive Primal Channels, and Repair of Lemma 7}
+\section{Resolution of Conjecture 19, Constructive Primal Channels, and Refutation of Lemma 10}
 \label{sec:main-proofs}
 
 \subsection{Dual Block Reduction and Threshold Strictness}
@@ -315,7 +325,7 @@ which proves~\eqref{eq:Delta-dominance}.
 Since $x_i x_j > 0$ for every pair $i > j$, equality $\Delta(W, u) = \Delta(\tilde{W}, 0)$ holds if and only if $u_{ij} = 0$ and $W_{ij} = v_i v_j$ for all $i > j$, i.e., $Z(\mu,t) = \ketbra{\tilde{v}}{\tilde{v}}$.
 \end{proof}
 
-\begin{lemma}[Strict threshold inequalities for $d > K$]
+\begin{lemma}[Strict threshold inequalities and direct excess positivity for $d > K$]
 \label{lem:theta-strict}
 Suppose $d > K \ge 2$ and $0 < x_1 \le \dots \le x_d$.
 Let $c^* = c^*(K;\lambda)$, $m^* = K + c^* - d \ge 1$, and $\theta^* = A(c^*)/m^*$ be as in Definition~\ref{def:cstar-T1}.
@@ -328,7 +338,7 @@ Then:
   \label{eq:vstar-val}
   \sum_{i=1}^d x_i v^*_i = K\theta^*,
   \qquad
-  \Delta_1(v^*) = \frac{K\,\delta(K;\lambda)}{K^2 - 1} > 0,
+  \Delta_1(v^*) = \frac{K\,\delta(K;\lambda)}{K^2 - 1},
   \qquad
   \delta(K;\lambda) \ge \frac{d(d - K)}{K} x_1^2 > 0.
   \end{equation}
@@ -355,8 +365,18 @@ and therefore
 = K\,\delta(K;\lambda).
 \]
 Dividing by $K^2 - 1$ gives $\Delta_1(v^*) = K\,\delta(K;\lambda)/(K^2 - 1)$.
-Since $m^* = K + c^* - d < c^*$, Cauchy-Schwarz $A(c^*)^2 \ge c^* B(c^*)$ immediately shows $\delta(K;\lambda) \ge (c^*/m^* - 1) B(c^*) > 0$.
-The sharper bound $\delta(K;\lambda) \ge \frac{d(d-K)}{K} x_1^2$ follows once we note in Theorem~\ref{thm:main-rank1} that $v^*$ maximizes $\Delta_1$ over $[0,1]^d$, evaluated against the feasible vector $v^{(0)}_i := x_1 / x_i \in (0,1]$ which has $\Delta_1(v^{(0)}) = \frac{d(d-K)}{K^2-1} x_1^2$.
+Finally, we prove the lower bound on $\delta(K;\lambda)$ directly and independently: since $\theta^* - x_i > 0$ and $x_i \ge x_1 > 0$ for all $1 \le i \le c^*$, and $A(c^*) = m^*\theta^* \ge c^* x_1$, while $c^* K - d m^* = (d - c^*)(d - K) \ge 0$ (so $c^*/m^* \ge d/K$), we have
+\begin{align*}
+\delta(K;\lambda)
+&= \theta^* A(c^*) - B(c^*)
+ = \sum_{i=1}^{c^*} x_i(\theta^* - x_i)
+ \ge x_1 \sum_{i=1}^{c^*} (\theta^* - x_i) \\
+&= x_1\bigl(c^* \theta^* - m^* \theta^*\bigr)
+ = (d - K)\,x_1\,\theta^*
+ \ge (d - K)\frac{c^*}{m^*} x_1^2
+ \ge \frac{d(d - K)}{K} x_1^2 > 0.
+\qedhere
+\end{align*}
 \end{proof}
 
 \subsection{Explicit Closed-Form Primal Optimum and Constructive PPT Channels}
@@ -367,7 +387,7 @@ Let $K \ge 2$, $d \ge 1$, and $0 < x_1 \le \dots \le x_d$ with $\sum_{i=1}^d x_i
 Define primal variables $(s^*, a^*)$ by
 \begin{equation}
 \label{eq:primal-offdiag}
-s^*_{ij} := \frac{x_i x_j}{K + 1}, \qquad a^*_{ij} := \frac{x_i x_j}{K - 1} \qquad (i > j),
+s^*_{ij} := \frac{x_i x_j}{K + 1}, \qquad a^*_{ij} := \frac{x_i x_j}{K - 1} \qquad (1 \le j < i \le d),
 \end{equation}
 and diagonal variables $s^*_{ii} := M^*_{ii}$ ($1 \le i \le d$) by
 \begin{equation}
@@ -398,12 +418,12 @@ Then:
   \label{eq:primal-obj-eq-T1}
   \sum_{i \ge j} s^*_{ij} + \sum_{i > j} a^*_{ij} = T_1(K;\lambda).
   \end{equation}
-  \item Whenever $T_1(K;\lambda) \le 1$, set $P^* := P(s^*, a^*) \succeq 0$ and
+  \item Whenever $T_1(K;\lambda) \le 1$, set $P^* := P(s^*, a^*) \succeq 0$ and define the prepared output density operator
   \begin{equation}
   \label{eq:Gstar-def}
   G^* := P^* + \frac{1 - T_1(K;\lambda)}{d^2} I_{d^2}.
   \end{equation}
-  Then $G^* \succeq 0$, $\Tr(G^*) = 1$, $(K + 1)(G^*)^\pt - \rho_\lambda^\pt \succeq 0$, $(K - 1)(G^*)^\pt + \rho_\lambda^\pt \succeq 0$, and the explicit channel
+  Then $G^* \succeq 0$, $\Tr(G^*) = 1$, $(K + 1)(G^*)^\pt - \rho_\lambda^\pt \succeq 0$, $(K - 1)(G^*)^\pt + \rho_\lambda^\pt \succeq 0$, and the explicit measure-and-prepare channel
   \begin{equation}
   \label{eq:explicit-channel}
   \Lambda_{K,\lambda}(\tau) := \rho_\lambda \Tr(\Phi_K \tau) + G^* \Tr\bigl((I_{K^2} - \Phi_K)\tau\bigr)
@@ -414,14 +434,13 @@ Then:
 \begin{proof}
 For~(1), the off-diagonal entries of $M^*$ are
 \[
-M^*_{ij} = \frac{s^*_{ij} - a^*_{ij}}{2}
+M^*_{ij} = M^*_{ji} = \frac{s^*_{ij} - a^*_{ij}}{2}
 = \frac{x_i x_j}{2}\left(\frac{1}{K+1} - \frac{1}{K-1}\right)
-= -\frac{x_i x_j}{K^2 - 1} \qquad (i \neq j),
+= -\frac{x_i x_j}{K^2 - 1} \qquad (1 \le j < i \le d),
 \]
-which combined with $M^*_{ii} = s^*_{ii} = (d_i - x_i^2)/(K^2 - 1)$ proves the matrix identity~\eqref{eq:Mstar-form}.
+which combined with $M^*_{ii} = s^*_{ii} = (d_i - x_i^2)/(K^2 - 1)$ proves~\eqref{eq:Mstar-form}.
 For the primal box constraints,~\eqref{eq:primal-offdiag} holds with equality for all $i > j$.
-On the diagonal, $s^*_{ii} \ge x_i^2/(K+1)$ is equivalent to $d_i - x_i^2 \ge (K-1) x_i^2$, i.e., $d_i \ge K x_i^2$:
-when $d > K$ and $1 \le i \le c^*$, Lemma~\ref{lem:theta-strict}(2) gives $\theta^* > x_i$, so $d_i = K\theta^* x_i > K x_i^2$ strictly; in all remaining cases $d_i = K x_i^2$ with equality.
+On the diagonal, $s^*_{ii} \ge x_i^2/(K+1)$ is equivalent to $d_i \ge K x_i^2$: when $d > K$ and $1 \le i \le c^*$, Lemma~\ref{lem:theta-strict}(2) gives $\theta^* > x_i$, so $d_i = K\theta^* x_i > K x_i^2$ strictly; in all remaining cases $d_i = K x_i^2$ with equality.
 
 To prove $M^* \succeq 0$ and determine $\ker(M^*)$, let $D := \diag(d_1, \dots, d_d) \succ 0$.
 By Cauchy-Schwarz, for every $y \in \R^d$,
@@ -432,7 +451,7 @@ By Cauchy-Schwarz, for every $y \in \R^d$,
 \le \left(\sum_{i=1}^d \frac{x_i^2}{d_i}\right)\left(\sum_{i=1}^d d_i y_i^2\right),
 \end{equation}
 with equality if and only if $y$ is a scalar multiple of $D^{-1} x = (x_1/d_1, \dots, x_d/d_d)^T$.
-We now compute the Schur normalization sum $\sum_{i=1}^d x_i^2 / d_i$ directly:
+We evaluate the Schur normalization sum $\sum_{i=1}^d x_i^2 / d_i$:
 \begin{itemize}
   \item If $d > K$:
   \begin{align*}
@@ -492,21 +511,30 @@ Using $\rho_\lambda^\pt = \sum_{i \ge j} x_i x_j \sigma_{ij} - \sum_{i > j} x_i 
 (K - 1)(G^*)^\pt + \rho_\lambda^\pt
 &\succeq \sum_{i \ge j} \bigl((K-1)s^*_{ij} + x_i x_j\bigr)\sigma_{ij} + \sum_{i > j} \bigl((K-1)a^*_{ij} - x_i x_j\bigr)\alpha_{ij} \succeq 0.
 \end{align*}
-By Lemma~5 of~\cite{MatthewsWinter2008}, the channel $\Lambda_{K,\lambda}$ in~\eqref{eq:explicit-channel} is CPTP, PPT-preserving (as $(\Lambda_{K,\lambda}(\tau^\pt))^\pt = \frac{1}{K}\Tr(\mathcal{S}\tau)((K-1)(G^*)^\pt + \rho_\lambda^\pt) + \frac{1}{K}\Tr(\mathcal{A}\tau)((K+1)(G^*)^\pt - \rho_\lambda^\pt) \succeq 0$ for every $\tau \succeq 0$, where $\mathcal{S}, \mathcal{A}$ are the symmetric and antisymmetric projectors on $\C^K \otimes \C^K$), and satisfies $\Lambda_{K,\lambda}(\Phi_K) = \rho_\lambda$.
+The map $\Lambda_{K,\lambda}$ in~\eqref{eq:explicit-channel} is a measure-and-prepare map with POVM $\{\Phi_K, I_{K^2} - \Phi_K\}$ and density operators $\rho_\lambda, G^*$, hence is CPTP and satisfies $\Lambda_{K,\lambda}(\Phi_K) = \rho_\lambda$.
+For its partially transposed map $\tilde{\Lambda}(\tau) := (\Lambda_{K,\lambda}(\tau^\pt))^\pt$, using $\Phi_K^\pt = \frac{1}{K}(\mathcal{S} - \mathcal{A})$ and $(I_{K^2} - \Phi_K)^\pt = (1 - \frac{1}{K})\mathcal{S} + (1 + \frac{1}{K})\mathcal{A}$ (where $\mathcal{S}$ and $\mathcal{A}$ are the real symmetric projectors onto the symmetric and antisymmetric subspaces of $\C^K \otimes \C^K$), the Choi matrix of $\tilde{\Lambda}$ is
+\[
+J(\tilde{\Lambda})
+= \frac{\mathcal{S}^T}{K} \otimes \bigl((K - 1)(G^*)^\pt + \rho_\lambda^\pt\bigr)
+  + \frac{\mathcal{A}^T}{K} \otimes \bigl((K + 1)(G^*)^\pt - \rho_\lambda^\pt\bigr)
+\succeq 0,
+\]
+since $\mathcal{S}^T = \mathcal{S} \succeq 0$, $\mathcal{A}^T = \mathcal{A} \succeq 0$, and both output factors are positive semidefinite.
+Therefore $\tilde{\Lambda}$ is completely positive, so $\Lambda_{K,\lambda}$ is PPT-preserving.
 \end{proof}
 
-\begin{remark}[Non-uniqueness of the primal optimum when $c^* \ge 2$]
+\begin{remark}[Primal nonuniqueness throughout the rank-increasing regime $d > K$]
 \label{rem:primal-nonunique}
-While our explicit primal optimum $M^*$ in Theorem~\ref{thm:primal-channel} is canonical and holds in every dimension, the primal optimal set itself need not be a singleton when $d > K$ and $c^* \ge 2$.
-Indeed, in Matthews-Winter Proposition~14 ($d = 3, K = 2, c^* = 2$), their hand-crafted primal point perturbs $s_{12}$ above $x_1 x_2 / 3$ while adjusting $s_{11}$ and $s_{22}$ so that the trace remains $T_1(2;\lambda)$.
-Our choice~\eqref{eq:primal-offdiag} sets every off-diagonal bound $s^*_{ij} = x_i x_j/(K+1)$ and $a^*_{ij} = x_i x_j/(K-1)$ tight, forcing $M^*$ into the exact diagonal-minus-rank-1 form~\eqref{eq:Mstar-form} that unlocks the one-line Schur proof for arbitrary $d$ and $K$.
+While our explicit primal optimum $M^*$ in Theorem~\ref{thm:primal-channel} holds uniformly in every dimension, the primal optimal set is never a singleton when $d > K$.
+Indeed, for every $d > K$ we have $c^* \ge 1 + d - K \ge 2$, so $v^*_1 = v^*_2 = 1$ and $s^*_{11}, s^*_{22}$ have strict slack above $x_1^2/(K+1), x_2^2/(K+1)$.
+Setting $q := e_1 - e_2 \perp v^*$, reducing $s^*_{11}$ and $s^*_{22}$ by $\varepsilon > 0$ each while increasing $s^*_{21}$ by $2\varepsilon$ produces $M_\varepsilon = M^* - \varepsilon q q^T \succeq 0$ for sufficiently small $\varepsilon > 0$ (since $q \perp \ker(M^*)$) with identical primal objective $T_1(K;\lambda)$.
+(In Proposition~17 of~\cite{MatthewsWinter2008} for $d = 3, K = 2, c^* = 2$, the authors constructed one such perturbed primal point with $s_{21} > x_2 x_1/3$.)
+Choosing all off-diagonal bounds tight in~\eqref{eq:primal-offdiag} places $M^*$ into the exact rank-$1$ perturbation form~\eqref{eq:Mstar-form} that enables the all-dimension Schur proof.
 \end{remark}
 
-\subsection{Complete Resolution of Matthews-Winter Conjecture 16}
+\subsection{Complete Resolution of Matthews-Winter Conjecture 19}
 
-Combining Lemma~\ref{lem:dual-reduction}, Lemma~\ref{lem:theta-strict}, and Theorem~\ref{thm:primal-channel} resolves Conjecture~16 completely and characterizes all dual optimizers in every regime.
-
-\begin{theorem}[Complete resolution of Matthews-Winter Conjecture~16]
+\begin{theorem}[Complete resolution of Matthews-Winter Conjecture~19]
 \label{thm:main-rank1}
 For every integer $K \ge 2$, every Schmidt rank $d \ge 1$, and every pure bipartite state $\rho_\lambda$ with sorted positive Schmidt amplitudes $0 < x_1 \le \dots \le x_d$ ($\sum_{i=1}^d x_i^2 = 1$),
 \begin{equation}
@@ -514,66 +542,59 @@ For every integer $K \ge 2$, every Schmidt rank $d \ge 1$, and every pure bipart
 T(K;\lambda) = T_1(K;\lambda),
 \end{equation}
 and the dual SDP~\eqref{eq:dual-sdp} always attains its optimum at a matrix $Z^*$ with $\rank(Z^*) \le 1$.
-Specifically, letting $\ket{\tilde{v}} := \sum_{i=1}^d v_i \ket{ii}$, the exact set of optimal dual matrices $Z = Z(\mu, t)$ of~\eqref{eq:dual-sdp} is classified as follows:
+On the compressed positive Schmidt support $\C^d \otimes \C^d$, letting $\ket{\tilde{v}} := \sum_{i=1}^d v_i \ket{ii}$, the exact set of optimal dual matrices $Z = Z(\mu, t)$ of~\eqref{eq:dual-sdp} is classified as follows:
 \begin{enumerate}
-  \item \textbf{Case $d > K$ (Unique rank-$1$ optimizer):}
+  \item \textbf{Case $d > K$ (Conjecture~19 holds strictly: unique rank-$1$ optimizer):}
   The dual SDP has a \emph{unique} optimal matrix $Z^* = \ketbra{\tilde{v}^*}{\tilde{v}^*}$, where $v^*_i = \min(1, \theta^*/x_i) \in (0, 1]$ ($1 \le i \le d$).
   In particular, $\rank(Z^*) = 1$ strictly and $T(K;\lambda) > (K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1)$.
 
-  \item \textbf{Case $d = K$ (Ray of rank-$0$ and rank-$1$ optimizers):}
-  $T(K;\lambda) = (K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1) \le 1$, and the optimal dual set is the one-parameter ray
+  \item \textbf{Case $d = K$ (Closed line segment of rank-$0$ and rank-$1$ optimizers):}
+  $T(K;\lambda) = (K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1) \le 1$, and the optimal dual set is the closed line segment
   \[
   \bigl\{\, Z = \alpha^2 \ketbra{\tilde{w}}{\tilde{w}} \;:\; \alpha \in [0, x_1] \,\bigr\},
   \qquad w_i := 1/x_i,
   \]
   which has rank~$0$ at $\alpha = 0$ and exact rank~$1$ for every $\alpha \in (0, x_1]$.
 
-  \item \textbf{Case $d < K$ (Boundary correction: unique rank-$0$ optimizer):}
-  Here $T(K;\lambda) = (K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1) < 1$, and the \emph{unique} optimal dual matrix is $Z^* = 0$ ($\rank(Z^*) = 0$).
-  Every nonzero rank-$1$ dual feasible matrix $Z = \ketbra{\tilde{v}}{\tilde{v}}$ with $v \in [0,1]^d \setminus \{0\}$ satisfies the strict gap
+  \item \textbf{Case $d < K$ (Failure of strict rank-$1$ attainment: unique rank-$0$ optimizer):}
+  Here $T(K;\lambda) = (K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1) < 1$, and the \emph{unique} optimal dual matrix on $\C^d \otimes \C^d$ is $Z^* = 0$ ($\rank(Z^*) = 0$).
+  Every nonzero rank-$1$ dual feasible matrix $Z = \ketbra{\tilde{v}}{\tilde{v}}$ with $v \in [0,1]^d \setminus \{0\}$ obeys the strict gap
   \begin{equation}
   \label{eq:d-lt-K-strict-gap}
   \Delta_1(v) \le -\frac{K - d}{K^2 - 1}\sum_{i=1}^d x_i^2 v_i^2 < 0,
   \end{equation}
-  so strict $\rank(Z) = 1$ attainment fails when $d < K$ (although $\sup_{\rank(Z)=1} \text{dual}(Z) = T(K;\lambda)$ as $v \to 0$).
+  so strict $\rank(Z) = 1$ attainment fails when $d < K$, while $\sup_{\rank(Z)=1} \mathrm{dual}(Z) = T(K;\lambda)$ as $v \to 0$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-By weak duality between~\eqref{eq:primal-sdp} and~\eqref{eq:dual-sdp} together with Theorem~\ref{thm:primal-channel}(1) and~(2), we have the upper bound
+By weak duality between~\eqref{eq:primal-sdp} and~\eqref{eq:dual-sdp} together with Theorem~\ref{thm:primal-channel}(1) and~(2), we have
 \begin{equation}
 \label{eq:T-le-T1}
 T(K;\lambda) \le T_1(K;\lambda).
 \end{equation}
-For the reverse inequality and complete characterization of dual optimizers, let $Z = Z(\mu,t)$ be any dual feasible matrix with block decomposition $Z = W \oplus \bigoplus_{i > j} u_{ij}(\ketbra{ij}{ij} + \ketbra{ji}{ji})$ as in~\eqref{eq:Z-decomp}.
-We first evaluate $\Delta_1(v)$ using our primal optimal matrix $M^*$: for any $v \in [0,1]^d$,
-\begin{align}
-\Delta_1(v) - \Delta_1^{\mathrm{opt}}
-&= \frac{1}{K^2 - 1}\left[\left(\sum_{i=1}^d x_i v_i\right)^2 - K\sum_{i=1}^d x_i^2 v_i^2\right] - \frac{K\,\delta(K;\lambda)}{K^2 - 1}.
-\nonumber
-\end{align}
-Compare this directly with $-v^T M^* v$: from~\eqref{eq:Mstar-form},
+For the reverse inequality and complete optimizer classification, let $Z = Z(\mu, t)$ be any dual feasible matrix with block decomposition $Z = W \oplus \bigoplus_{i > j} u_{ij}(\ketbra{ij}{ij} + \ketbra{ji}{ji})$ as in~\eqref{eq:Z-decomp}, and recall from~\eqref{eq:Mstar-form} that for every $v \in \R^d$,
 \begin{equation}
 \label{eq:exact-cs-gap}
 -v^T M^* v = \frac{1}{K^2 - 1}\left[\left(\sum_{i=1}^d x_i v_i\right)^2 - \sum_{i=1}^d d_i v_i^2\right].
 \end{equation}
 
 \emph{Case 1: $d > K$.}
-By Lemma~\ref{lem:theta-strict}(3), the rank-$1$ dual feasible matrix $Z^* = \ketbra{\tilde{v}^*}{\tilde{v}^*}$ (note $v^* \in (0,1]^d$ is nonzero since $v^*_1 = 1$) achieves dual objective $\frac{K\,2^{S_{1/2}(\lambda)} - 1}{K^2 - 1} + \Delta_1(v^*) = T_1(K;\lambda)$.
-Combined with~\eqref{eq:T-le-T1}, this proves $T(K;\lambda) = T_1(K;\lambda)$ and optimality of $Z^*$.
-To prove uniqueness of $Z^*$, suppose $Z = Z(\mu,t)$ is any dual optimizer, so $\Delta(W, u) = K\,\delta(K;\lambda)/(K^2 - 1)$.
-By Lemma~\ref{lem:dual-reduction}(2), letting $v_i = \sqrt{W_{ii}} \in [0,1]$, we have
+By Lemma~\ref{lem:theta-strict}(3), the rank-$1$ dual feasible matrix $Z^* = \ketbra{\tilde{v}^*}{\tilde{v}^*}$ (nonzero since $v^*_1 = 1$) achieves dual objective $\frac{K\,2^{S_{1/2}(\lambda)} - 1}{K^2 - 1} + \Delta_1(v^*) = T_1(K;\lambda)$.
+Combined with~\eqref{eq:T-le-T1}, this yields $T(K;\lambda) = T_1(K;\lambda)$ and optimality of $Z^*$.
+To prove uniqueness, suppose $Z = Z(\mu, t)$ is any dual optimizer, so $\Delta(W, u) = K\,\delta(K;\lambda)/(K^2 - 1)$.
+By Lemma~\ref{lem:dual-reduction}(2), letting $v_i = \sqrt{W_{ii}} \in [0, 1]$, we have
 \[
 \frac{K\,\delta(K;\lambda)}{K^2 - 1} = \Delta(W, u) \le \Delta_1(v) \le \frac{K\,\delta(K;\lambda)}{K^2 - 1},
 \]
 so equality holds throughout.
-By the equality condition in Lemma~\ref{lem:dual-reduction}(2), $u_{ij} = 0$ and $W_{ij} = v_i v_j$ for all $i > j$, hence $Z = \ketbra{\tilde{v}}{\tilde{v}}$.
-Now observe that for every $v \in [0,1]^d$,
-\begin{align}
-\Delta_1(v) - \frac{K\,\delta(K;\lambda)}{K^2 - 1}
-&= -v^T M^* v + \frac{1}{K^2 - 1}\sum_{i=1}^{c^*} K x_i(\theta^* - x_i)(v_i^2 - 1).
+By the equality condition of Lemma~\ref{lem:dual-reduction}(2), $u_{ij} = 0$ and $W_{ij} = v_i v_j$ for all $i > j$, hence $Z = \ketbra{\tilde{v}}{\tilde{v}}$.
+Now observe that for every $v \in [0, 1]^d$,
+\begin{equation}
 \label{eq:duality-gap-identity}
-\end{align}
-Indeed, expanding the right-hand side via~\eqref{eq:exact-cs-gap} and $d_i = K\theta^* x_i$ ($i \le c^*$), $d_i = K x_i^2$ ($i > c^*$) gives
+\Delta_1(v) - \frac{K\,\delta(K;\lambda)}{K^2 - 1}
+= -v^T M^* v + \frac{1}{K^2 - 1}\sum_{i=1}^{c^*} K x_i(\theta^* - x_i)(v_i^2 - 1).
+\end{equation}
+Indeed, expanding via~\eqref{eq:exact-cs-gap} and $d_i = K\theta^* x_i$ ($i \le c^*$), $d_i = K x_i^2$ ($i > c^*$) gives
 \begin{align*}
 -v^T M^* v &+ \frac{1}{K^2 - 1}\sum_{i=1}^{c^*} K x_i(\theta^* - x_i)(v_i^2 - 1) \\
 &= \frac{1}{K^2 - 1}\left[(x^T v)^2 - K\sum_{i=1}^d x_i^2 v_i^2 - \sum_{i=1}^{c^*} K x_i(\theta^* - x_i)\right] \\
@@ -581,53 +602,37 @@ Indeed, expanding the right-hand side via~\eqref{eq:exact-cs-gap} and $d_i = K\t
  = \Delta_1(v) - \frac{K\,\delta(K;\lambda)}{K^2 - 1}.
 \end{align*}
 In~\eqref{eq:duality-gap-identity}, both terms on the right-hand side are nonpositive: $-v^T M^* v \le 0$ because $M^* \succeq 0$ (Theorem~\ref{thm:primal-channel}(1)), and $K x_i(\theta^* - x_i)(v_i^2 - 1) \le 0$ for every $1 \le i \le c^*$ because $x_i > 0$, $\theta^* - x_i > 0$ strictly (Lemma~\ref{lem:theta-strict}(2)), and $v_i \in [0, 1]$.
-Therefore $\Delta_1(v) = K\,\delta(K;\lambda)/(K^2 - 1)$ holds if and only if BOTH $v \in \ker(M^*) = \operatorname{span}\{v^*\}$ AND $v_i = 1$ for every $1 \le i \le c^*$.
-Since $c^* \ge 1$ and $v^*_1 = 1$, the only scalar multiple of $v^*$ with first coordinate $1$ is $v = v^*$.
-Thus $Z = \ketbra{\tilde{v}^*}{\tilde{v}^*}$ is the unique dual optimizer.
+Therefore $\Delta_1(v) = K\,\delta(K;\lambda)/(K^2 - 1)$ holds if and only if both $v \in \ker(M^*) = \operatorname{span}\{v^*\}$ and $v_i = 1$ for every $1 \le i \le c^*$.
+Since $c^* \ge 1$ and $v^*_1 = 1$, the only scalar multiple of $v^*$ with first coordinate $1$ is $v = v^*$, so $Z^* = \ketbra{\tilde{v}^*}{\tilde{v}^*}$ is the unique dual optimizer.
 
 \emph{Case 2: $d = K$.}
-The zero matrix $Z = 0$ is dual feasible and gives objective $(K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1) = T_1(K;\lambda)$, which combined with~\eqref{eq:T-le-T1} proves $T(K;\lambda) = T_1(K;\lambda)$.
-(By Cauchy-Schwarz, $2^{S_{1/2}(\lambda)} = (\sum_{i=1}^d x_i)^2 \le d \sum_{i=1}^d x_i^2 = d = K$, so $T(K;\lambda) \le (K^2 - 1)/(K^2 - 1) = 1$.)
-For any dual optimizer $Z = (W, u)$, Lemma~\ref{lem:dual-reduction}(2) forces $Z = \ketbra{\tilde{v}}{\tilde{v}}$ with $v \in [0,1]^d$ and $\Delta_1(v) = 0$.
-Since $d_i = K x_i^2$ for all $i$,~\eqref{eq:exact-cs-gap} says $\Delta_1(v) = -v^T M^* v$.
-By Theorem~\ref{thm:primal-channel}(1), $\Delta_1(v) = 0 \iff v \in \ker(M^*) = \operatorname{span}\{w\}$, where $w_i = 1/x_i$.
-Such a vector $v = \alpha w$ lies in $[0,1]^d$ if and only if $0 \le \alpha / x_i \le 1$ for all $i$, i.e., $\alpha \in [0, x_1]$.
-Hence the exact dual optimal set is $\{\alpha^2 \ketbra{\tilde{w}}{\tilde{w}} : \alpha \in [0, x_1]\}$.
+The zero matrix $Z = 0$ is dual feasible and attains $(K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1) = T_1(K;\lambda)$, which combined with~\eqref{eq:T-le-T1} proves $T(K;\lambda) = T_1(K;\lambda)$.
+(By Cauchy-Schwarz, $2^{S_{1/2}(\lambda)} = (\sum_{i=1}^d x_i)^2 \le d \sum_{i=1}^d x_i^2 = d = K$, so $T(K;\lambda) \le 1$.)
+For any dual optimizer $Z = (W, u)$, Lemma~\ref{lem:dual-reduction}(2) forces $Z = \ketbra{\tilde{v}}{\tilde{v}}$ with $v \in [0, 1]^d$ and $\Delta_1(v) = 0$.
+Since $d_i = K x_i^2$ for all $i$,~\eqref{eq:exact-cs-gap} gives $\Delta_1(v) = -v^T M^* v$.
+By Theorem~\ref{thm:primal-channel}(1), $\Delta_1(v) = 0 \iff v \in \ker(M^*) = \operatorname{span}\{w\}$ with $w_i = 1/x_i$.
+Such a vector $v = \alpha w$ lies in $[0, 1]^d$ if and only if $0 \le \alpha / x_i \le 1$ for all $i$, i.e., $\alpha \in [0, x_1]$.
+Hence the exact dual optimal set is the closed line segment $\{\alpha^2 \ketbra{\tilde{w}}{\tilde{w}} : \alpha \in [0, x_1]\}$.
 
 \emph{Case 3: $d < K$.}
 Again $Z = 0$ is dual feasible and attains $(K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1) = T_1(K;\lambda) < 1$ (since $2^{S_{1/2}(\lambda)} \le d < K$), proving $T(K;\lambda) = T_1(K;\lambda)$.
-For any dual feasible $Z = (W, u)$ with $v_i = \sqrt{W_{ii}} \in [0,1]$, Cauchy-Schwarz yields
+For any dual feasible $Z = (W, u)$ with $v_i = \sqrt{W_{ii}} \in [0, 1]$, Cauchy-Schwarz gives $\bigl(\sum_{i=1}^d x_i v_i\bigr)^2 \le d \sum_{i=1}^d x_i^2 v_i^2$, so by Lemma~\ref{lem:dual-reduction}(2),
 \[
-\left(\sum_{i=1}^d x_i v_i\right)^2 \le d \sum_{i=1}^d x_i^2 v_i^2,
-\]
-and therefore
-\[
-\Delta(W, u) \le \Delta_1(v) \le \frac{d - K}{K^2 - 1}\sum_{i=1}^d x_i^2 v_i^2 \le 0,
+\Delta(W, u) \le \Delta_1(v) \le -\frac{K - d}{K^2 - 1}\sum_{i=1}^d x_i^2 v_i^2 \le 0,
 \]
 establishing~\eqref{eq:d-lt-K-strict-gap}.
-Because $K - d \ge 1$ and $x_i > 0$, we have $\Delta(W, u) = 0$ if and only if $v = 0$ (which forces $W_{ii} = 0$, hence $W = 0$ since $W \succeq 0$, and $u_{ij} = 0$ by Lemma~\ref{lem:dual-reduction}(2)), i.e., $Z = 0$.
-Thus $Z^* = 0$ is the unique dual optimizer, while along the feasible rank-$1$ family $v(\varepsilon) = \varepsilon \mathbf{1}$ ($\varepsilon \downarrow 0$) we have $\Delta_1(v(\varepsilon)) \to 0$, so $\sup_{\rank(Z)=1} \text{dual}(Z) = T(K;\lambda)$.
+Because $K - d \ge 1$ and $x_i > 0$, we have $\Delta(W, u) = 0$ if and only if equality holds at every step: both $v = 0$ (which implies $W_{ii} = v_i^2 = 0$ for all $i$, hence $W = 0$ since $W \succeq 0$) and equality in Lemma~\ref{lem:dual-reduction}(2) (which forces $u_{ij} = 0$ for all $i > j$).
+Thus $\Delta(W, u) = 0 \iff (W = 0 \text{ and } u = 0) \iff Z(\mu, t) = 0$.
+Therefore $Z^* = 0$ is the unique dual optimizer on $\C^d \otimes \C^d$, while along the feasible rank-$1$ family $v(\varepsilon) = \varepsilon \mathbf{1}$ ($\varepsilon \downarrow 0$) we have $\Delta_1(v(\varepsilon)) \to 0$, so $\sup_{\rank(Z)=1} \mathrm{dual}(Z) = T(K;\lambda)$.
 \end{proof}
 
-\subsection{One-Shot PPT Cost, Refutation of Lemma 7, and Repair of Corollary 12}
+\subsection{One-Shot PPT Cost, Refutation of Lemma 10, and Unconditional Proof of Corollary 15}
 
-\begin{theorem}[Exact one-shot PPT cost, tight universal envelope, refutation of MW Lemma~7, and repair of MW Corollary~12]
+\begin{theorem}[Exact one-shot PPT cost, explicit universal bounds, refutation of MW Lemma~10, and unconditional proof of MW Corollary~15]
 \label{thm:bounds-cost}
 Let $\rho_\lambda$ be a pure bipartite state of Schmidt rank $d \ge 1$ with sorted positive Schmidt amplitudes $0 < x_1 \le \dots \le x_d$ ($\sum_{i=1}^d x_i^2 = 1$).
 \begin{enumerate}
-  \item \textbf{Exact one-shot PPT entanglement cost:}
-  For every integer $K \ge 2$, $\Phi_K \xrightarrow{\PPT} \rho_\lambda$ holds if and only if $T_1(K;\lambda) \le 1$.
-  Consequently, the exact one-shot PPT entanglement cost (number of ebits $\log_2 K$ of the smallest maximally entangled state $\Phi_K$ convertible to $\rho_\lambda$ via PPT operations) is
-  \begin{equation}
-  \label{eq:oneshot-cost}
-  E^{(1)}_{\PPT}(\rho_\lambda) =
-  \begin{cases}
-    0 & \text{if } d = 1, \\
-    \log_2 \min\bigl\{ K \in \Z_{\ge 2} : T_1(K;\lambda) \le 1 \bigr\} & \text{if } d \ge 2.
-  \end{cases}
-  \end{equation}
-
-  \item \textbf{Tight universal envelope (replacing Matthews-Winter Lemma~7):}
+  \item \textbf{Explicit affine universal envelope (replacing Matthews-Winter Lemma~10):}
   For every $K \ge 2$ and every $d \ge 1$,
   \begin{equation}
   \label{eq:universal-bounds}
@@ -635,95 +640,118 @@ Let $\rho_\lambda$ be a pure bipartite state of Schmidt rank $d \ge 1$ with sort
   \;\le\; T(K;\lambda) \;\le\;
   \frac{(K + 1)\,2^{S_{1/2}(\lambda)} - 2}{K^2 - 1}.
   \end{equation}
-  The upper bound in~\eqref{eq:universal-bounds} strictly improves on the $2^{S_{1/2}(\lambda)}/(K-1)$ bound produced by the proof of Lemma~7 in~\cite{MatthewsWinter2008} by $2/(K^2 - 1)$.
+  The lower bound in~\eqref{eq:universal-bounds} is attained (at $d \le K$ and at $c^* = d$).
+  The affine upper bound strictly improves on the $2^{S_{1/2}(\lambda)}/(K - 1)$ value obtained from the primal point in the proof of Lemma~10 of~\cite{MatthewsWinter2008} by $2/(K^2 - 1)$ (see Remark~\ref{rem:sharper-ub} for a strictly tighter nonlinear entropy-dependent upper bound).
 
-  \item \textbf{Refutation of Matthews-Winter Lemma~7:}
-  The inequality $T(K;\lambda) \le (2^{S_{1/2}(\lambda)} - 1)/(K - 1)$ stated in Lemma~7 of~\cite{MatthewsWinter2008} is \emph{false} whenever $2^{S_{1/2}(\lambda)} < K$ (which covers every state with $d \le K$ and $\rho_\lambda \neq \Phi_K$, as well as every $d > K$ state with $2^{S_{1/2}(\lambda)} < K$).
-  In particular, for $d = 4$, $K = 2$, and $x = (2, 3, 6, 24)/25$ (Certificate~3), we have $2^{S_{1/2}(\lambda)} = 49/25 < 2$, whereas
+  \item \textbf{Exact one-shot PPT entanglement cost (two-integer reduction):}
+  For every $K \ge 2$, $\Phi_K \xrightarrow{\PPT} \rho_\lambda$ holds if and only if $T_1(K;\lambda) \le 1$.
+  Consequently, the exact one-shot PPT entanglement cost $E^{(1)}_{\PPT}(\rho_\lambda)$ equals $0$ if $d = 1$, and for every entangled pure state ($d \ge 2$) equals $\log_2 K_{\min}(\lambda)$, where
+  \begin{equation}
+  \label{eq:oneshot-cost}
+  K_{\min}(\lambda) := \min\bigl\{ K \in \Z_{\ge 2} : T_1(K;\lambda) \le 1 \bigr\}
+  \;\in\; \bigl\{\, \lceil 2^{S_{1/2}(\lambda)} \rceil,\; \lceil 2^{S_{1/2}(\lambda)} \rceil + 1 \,\bigr\}.
+  \end{equation}
+
+  \item \textbf{Refutation of Matthews-Winter Lemma~10:}
+  The inequality $T(K;\lambda) \le (2^{S_{1/2}(\lambda)} - 1)/(K - 1)$ stated in Lemma~10 of~\cite{MatthewsWinter2008} is actually a universal \emph{lower} bound by~\eqref{eq:universal-bounds}, and is \emph{strictly violated} whenever either $d \le K$ with $\rho_\lambda \neq \Phi_K$, or $d > K$ with $\frac{1}{K - 1}\sum_{i=1}^{d-1} x_i < x_d$ (which includes every state with $2^{S_{1/2}(\lambda)} < K$ as well as states with $2^{S_{1/2}(\lambda)} \ge K$, such as $x = (1, 1, 1, 4)/\sqrt{19}$ at $K = 2$, where $2^{S_{1/2}} = 49/19 > 2$ and $T = 91/57 > 90/57 = 2^{S_{1/2}} - 1$).
+  In particular, for $d = 4, K = 2$, and $x = (2, 3, 6, 24)/25$ (Certificate~3), we have $2^{S_{1/2}(\lambda)} = 49/25 < 2$, whereas
   \[
   T(2;\lambda) = \frac{1969}{1875} > 1 > \frac{24}{25} = \frac{2^{S_{1/2}(\lambda)} - 1}{K - 1},
   \]
-  violating Lemma~7 by $169/1875$ (and even violating $T(2;\lambda) \le 1$ despite $(2^{S_{1/2}}-1)/(K-1) < 1$), while satisfying our corrected upper bound $T(2;\lambda) = 1969/1875 < 97/75$.
+  violating Lemma~10 by $169/1875$ (and violating $T(2;\lambda) \le 1$ despite $(2^{S_{1/2}} - 1)/(K - 1) < 1$), while satisfying the valid upper bound $T(2;\lambda) = 1969/1875 < 97/75$.
 
-  \item \textbf{Unconditional repair of Matthews-Winter Corollary~12:}
-  If $d > K \ge 2$ and $\frac{1}{K - 1}\sum_{i=1}^{d-1} x_i > x_d$, then $c^*(K;\lambda) = d$ and
+  \item \textbf{Unconditional proof of Matthews-Winter Corollary~15:}
+  If $d > K \ge 2$ and $\frac{1}{K - 1}\sum_{i=1}^{d-1} x_i \ge x_d$, then
   \begin{equation}
-  \label{eq:cor12-repaired}
+  \label{eq:cor15-repaired}
   T(K;\lambda) = T_1(K;\lambda) = \frac{2^{S_{1/2}(\lambda)} - 1}{K - 1}.
   \end{equation}
-  (Matthews and Winter deduced~\eqref{eq:cor12-repaired} in Corollary~12 and in the $c^* = 3$ branch of Proposition~14 by invoking their flawed Lemma~7; Theorem~\ref{thm:main-rank1} establishes~\eqref{eq:cor12-repaired} unconditionally.)
+  (Matthews and Winter deduced~\eqref{eq:cor15-repaired} under strict inequality in Corollary~15 and in the $c^* = 3$ branch of Proposition~17 of~\cite{MatthewsWinter2008} by invoking their erroneous Lemma~10; Theorem~\ref{thm:main-rank1} proves~\eqref{eq:cor15-repaired} unconditionally.)
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Part~(1) follows immediately from Matthews-Winter Proposition~6, Remark~\ref{rem:edge-K1-d1}, and Theorem~\ref{thm:main-rank1}.
-
-For part~(2), the two lower bounds in~\eqref{eq:universal-bounds} are obtained by evaluating the dual rank-$\le 1$ objective $\frac{K\,2^{S_{1/2}(\lambda)} - 1}{K^2 - 1} + \Delta_1(v)$ at the two dual feasible vertices $v = 0$ and $v = \mathbf{1} = (1,\dots,1)^T \in [0,1]^d$:
-\begin{itemize}
-  \item At $v = 0$, $\Delta_1(0) = 0$, giving $T(K;\lambda) \ge (K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1)$.
-  \item At $v = \mathbf{1}$, $\Delta_1(\mathbf{1}) = \frac{1}{K^2 - 1}(2^{S_{1/2}(\lambda)} - K)$, so
-  \[
-  T(K;\lambda) \ge \frac{K\,2^{S_{1/2}(\lambda)} - 1 + 2^{S_{1/2}(\lambda)} - K}{K^2 - 1}
-  = \frac{(K + 1)(2^{S_{1/2}(\lambda)} - 1)}{(K + 1)(K - 1)}
-  = \frac{2^{S_{1/2}(\lambda)} - 1}{K - 1}.
-  \]
-\end{itemize}
-For the upper bound in~\eqref{eq:universal-bounds}, consider the primal point
+For~(1), evaluating the dual rank-$\le 1$ objective $\frac{K\,2^{S_{1/2}(\lambda)} - 1}{K^2 - 1} + \Delta_1(v)$ at $v = 0$ and $v = \mathbf{1} = (1, \dots, 1)^T \in [0, 1]^d$ yields the two lower bounds:
+at $v = 0$, $\Delta_1(0) = 0$ gives $(K\,2^{S_{1/2}(\lambda)} - 1)/(K^2 - 1)$;
+at $v = \mathbf{1}$, $\Delta_1(\mathbf{1}) = (2^{S_{1/2}(\lambda)} - K)/(K^2 - 1)$ gives
 \[
-s_{ii} := \frac{x_i^2}{K + 1} \quad (1 \le i \le d),
-\qquad
-s_{ij} = a_{ij} := \frac{x_i x_j}{K - 1} \quad (i > j).
+T(K;\lambda) \ge \frac{K\,2^{S_{1/2}(\lambda)} - 1 + 2^{S_{1/2}(\lambda)} - K}{K^2 - 1}
+= \frac{(K + 1)(2^{S_{1/2}(\lambda)} - 1)}{(K + 1)(K - 1)}
+= \frac{2^{S_{1/2}(\lambda)} - 1}{K - 1}.
 \]
-Since $K - 1 < K + 1$, all box lower bounds $s_{ij} \ge x_i x_j/(K+1)$ and $a_{ij} \ge x_i x_j/(K-1)$ hold.
-By~\eqref{eq:M-entries}, $M_{ij} = (s_{ij} - a_{ij})/2 = 0$ for all $i \neq j$, so $M(s,a) = \diag(x_1^2/(K+1), \dots, x_d^2/(K+1)) \succeq 0$.
-Thus $(s,a)$ is primal feasible, and its objective value is
+For the upper bound in~\eqref{eq:universal-bounds}, take the primal point $s_{ii} := x_i^2/(K + 1)$ ($1 \le i \le d$) and $s_{ij} = a_{ij} := x_i x_j/(K - 1)$ ($1 \le j < i \le d$).
+Since $K - 1 < K + 1$, all box lower bounds hold, and~\eqref{eq:M-entries} gives $M(s,a) = \diag(x_1^2/(K+1), \dots, x_d^2/(K+1)) \succeq 0$.
+Thus $(s,a)$ is primal feasible with objective
 \[
 \sum_{i=1}^d \frac{x_i^2}{K + 1} + \frac{2}{K - 1}\sum_{i > j} x_i x_j
 = \frac{1}{K + 1} + \frac{2^{S_{1/2}(\lambda)} - 1}{K - 1}
-= \frac{(K + 1)\,2^{S_{1/2}(\lambda)} - 2}{K^2 - 1},
+= \frac{(K + 1)\,2^{S_{1/2}(\lambda)} - 2}{K^2 - 1}
+= \frac{2^{S_{1/2}(\lambda)}}{K - 1} - \frac{2}{K^2 - 1}.
 \]
-which equals $\frac{2^{S_{1/2}(\lambda)}}{K - 1} - \frac{2}{K^2 - 1}$.
 
-For part~(3), note first that $\frac{K\,2^{S_{1/2}(\lambda)} - 1}{K^2 - 1} - \frac{2^{S_{1/2}(\lambda)} - 1}{K - 1} = \frac{K - 2^{S_{1/2}(\lambda)}}{K^2 - 1} > 0$ whenever $2^{S_{1/2}(\lambda)} < K$; combined with the lower bound in~\eqref{eq:universal-bounds}, this already forces $T(K;\lambda) > (2^{S_{1/2}(\lambda)} - 1)/(K - 1)$ for every state with $2^{S_{1/2}(\lambda)} < K$.
-The explicit values for $x = (2, 3, 6, 24)/25$ at $K = 2$ are checked directly: $\sum x_i^2 = (4 + 9 + 36 + 576)/625 = 1$, $2^{S_{1/2}} = (35/25)^2 = 49/25$, $c^* = 3$ (since $(2+3+6)/25 = 11/25 \le 24/25$), $m^* = 1$, $\delta = (11/25)^2 - (4+9+36)/625 = 72/625$, and $T(2;\lambda) = (2\cdot 49/25 - 1 + 2\cdot 72/625)/3 = 1969/1875$, exceeding $24/25$ by $169/1875$.
-(In fact, the lower bound~\eqref{eq:universal-bounds} shows that Lemma~7's stated quantity $(2^{S_{1/2}(\lambda)} - 1)/(K - 1)$ is actually a universal \emph{lower} bound on $T(K;\lambda)$ rather than an upper bound!)
+For~(2), Remark~\ref{rem:edge-K1-d1}, Proposition~9 of~\cite{MatthewsWinter2008}, and Theorem~\ref{thm:main-rank1} give $E^{(1)}_{\PPT}(\rho_\lambda) = 0$ for $d = 1$ and $E^{(1)}_{\PPT}(\rho_\lambda) = \log_2 K_{\min}(\lambda)$ for $d \ge 2$.
+Let $H := 2^{S_{1/2}(\lambda)} > 1$ (since $d \ge 2$), so $\lceil H \rceil \ge 2$.
+For any integer $K$ with $2 \le K \le \lceil H \rceil - 1$, we have $H > K$, so the lower bound in~\eqref{eq:universal-bounds} gives $T(K;\lambda) \ge (K H - 1)/(K^2 - 1) > 1$.
+Conversely, at $K = \lceil H \rceil + 1$ we have $H \le K - 1$, so the upper bound in~\eqref{eq:universal-bounds} gives
+\[
+T(K;\lambda) \le \frac{(K + 1)(K - 1) - 2}{K^2 - 1} = \frac{K^2 - 3}{K^2 - 1} < 1.
+\]
+Hence $K_{\min}(\lambda) \in \{\lceil H \rceil,\, \lceil H \rceil + 1\}$.
 
-For part~(4), suppose $d > K$ and $\frac{1}{K - 1}\sum_{i=1}^{d-1} x_i > x_d$.
-We claim that no $c \in \{1 + d - K, \dots, d - 1\}$ satisfies~\eqref{eq:cstar-cond}.
-Indeed, for any such $c$, using $x_{c+1} \le x_j \le x_d$ for $c + 1 \le j \le d - 1$ we obtain
-\begin{align*}
-A(c)
-&= A(d - 1) - \sum_{j=c+1}^{d-1} x_j
-> (K - 1) x_d - (d - 1 - c) x_d
+For~(3), equality $T(K;\lambda) = (2^{S_{1/2}(\lambda)} - 1)/(K - 1)$ holds if and only if $v = \mathbf{1}$ is a dual optimizer.
+By Theorem~\ref{thm:main-rank1}:
+if $d < K$, $v = 0$ is unique so $v = \mathbf{1}$ is never optimal;
+if $d = K$, $v = \mathbf{1} \in \{\alpha w : \alpha \in [0, x_1]\}$ if and only if $x_1 = \dots = x_d$, i.e., $\rho_\lambda = \Phi_K$;
+if $d > K$, $v^* = \mathbf{1}$ if and only if $\theta^* \ge x_d$, which holds if and only if $\frac{1}{K - 1}\sum_{i=1}^{d-1} x_i \ge x_d$ (established in part~(4) below).
+In every remaining case, $T(K;\lambda) > (2^{S_{1/2}(\lambda)} - 1)/(K - 1)$ strictly.
+The Certificate~3 values follow directly: $\sum x_i^2 = 1$, $2^{S_{1/2}} = 49/25$, $c^* = 3$, $m^* = 1$, $\delta = 72/625$, and $T(2;\lambda) = 1969/1875$, exceeding $24/25$ by $169/1875$.
+
+For~(4), suppose $d > K$ and $A(d - 1) \ge (K - 1) x_d$.
+For any $c \in \{1 + d - K, \dots, d - 1\}$, since $x_{c+1} \le x_j \le x_d$ for $c + 1 \le j \le d - 1$,
+\[
+A(c) = A(d - 1) - \sum_{j=c+1}^{d-1} x_j
+\ge (K - 1) x_d - (d - 1 - c) x_d
 = (K + c - d) x_d
 \ge (K + c - d) x_{c+1}.
-\end{align*}
-Therefore $c^* = d$, $m^* = K$, $A(d)^2 = 2^{S_{1/2}(\lambda)}$, $B(d) = 1$, $\delta(K;\lambda) = 2^{S_{1/2}(\lambda)}/K - 1$, and Theorem~\ref{thm:main-rank1} gives
-\[
-T(K;\lambda) = T_1(K;\lambda)
-= \frac{K\,2^{S_{1/2}(\lambda)} - 1 + K(2^{S_{1/2}(\lambda)}/K - 1)}{K^2 - 1}
-= \frac{2^{S_{1/2}(\lambda)} - 1}{K - 1}.
-\qedhere
 \]
+Thus either no $c \le d - 1$ satisfies~\eqref{eq:cstar-cond} (so $c^* = d$ and $\theta^* = A(d)/K \ge x_d$), or the smallest $c$ satisfying~\eqref{eq:cstar-cond} does so with equality $\theta^* = x_{c+1} = \dots = x_d$.
+In either case $v^*_i = \min(1, \theta^*/x_i) = 1$ for all $1 \le i \le d$, so $v^* = \mathbf{1}$, and Theorem~\ref{thm:main-rank1} gives $T(K;\lambda) = \frac{K\,2^{S_{1/2}(\lambda)} - 1}{K^2 - 1} + \Delta_1(\mathbf{1}) = \frac{2^{S_{1/2}(\lambda)} - 1}{K - 1}$.
 \end{proof}
+
+\begin{remark}[Sharper nonlinear entropy-dependent upper bound]
+\label{rem:sharper-ub}
+The affine upper bound $((K+1)H - 2)/(K^2 - 1)$ in~\eqref{eq:universal-bounds} is strict whenever $H = 2^{S_{1/2}(\lambda)} > 1$ and is not pointwise sharp as a function of $H$ alone.
+Indeed, setting $s := \sqrt{H}$, $y_i := x_i v_i$ ($0 \le y_i \le x_i$), and $r := \|y\|_2 \in [0, 1]$ gives $s - \|y\|_1 = \|x - y\|_1 \ge \|x - y\|_2 \ge \|x\|_2 - \|y\|_2 = 1 - r$, whence $\|y\|_1^2 - K\|y\|_2^2 \le (s - 1 + r)^2 - K r^2$.
+Maximizing over $r \in [0, 1]$ yields the strictly tighter dimension-independent bound
+\[
+T(K;\lambda) \le \frac{K H - 1 + f_K(H)}{K^2 - 1},
+\qquad
+f_K(H) :=
+\begin{cases}
+  \dfrac{K}{K - 1}(\sqrt{H} - 1)^2 & \text{if } 1 \le H \le K^2, \\[6pt]
+  H - K & \text{if } H \ge K^2,
+\end{cases}
+\]
+which satisfies $f_K(H) < H - 1$ for all $H > 1$.
+\end{remark}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig1_feasibility_regions.pdf}
-\caption{(a)~Exact pure-state feasibility partition on the probability simplex $\Delta_2$ for $d = 3, K = 2$: LOCC reaches only the boundary edges ($\lambda_{\min} = 0$), direct PPT ($T(2;\lambda) \le 1$) covers the gold interior corners, catalytic PPT ($T(2;\lambda) > 1$ with $2^{S_{1/2}(\lambda)} < 2$) occupies the coral crescent, and the central gray region ($2^{S_{1/2}(\lambda)} \ge 2$) is forbidden even with arbitrary maximally entangled catalysts.
-(b)~Exact dual SDP values $T(2;\lambda)$ versus $2^{S_{1/2}(\lambda)}$ for sampled $d = 4$ states together with the tight Theorem~\ref{thm:bounds-cost} envelope, the Matthews-Winter Lemma~7 violation band (red shaded), and exact rational Certificates~1, 2, 3, 4, and~7 from Appendix~\ref{app:certificates}.}
+\caption{(a)~Exact pure-state feasibility partition on the probability simplex $\Delta_2$ for $d = 3, K = 2$: LOCC reaches only the blue boundary edges ($\lambda_{\min} = 0$, including the three maximally entangled edge midpoints where $2^{S_{1/2}} = 2$), direct PPT ($T(2;\lambda) \le 1$) covers the gold interior corners, catalytic PPT ($T(2;\lambda) > 1$ with $2^{S_{1/2}(\lambda)} < 2$) occupies the coral crescent, and every interior point in the central gray region ($2^{S_{1/2}(\lambda)} \ge 2$) is forbidden even with arbitrary maximally entangled catalysts.
+(b)~Exact dual SDP values $T(2;\lambda)$ versus $2^{S_{1/2}(\lambda)}$ for sampled $d = 4$ states together with the Theorem~\ref{thm:bounds-cost} envelope, the Matthews-Winter Lemma~10 violation region ($T > 2^{S_{1/2}} - 1$, shaded red across all $2^{S_{1/2}}$), and exact rational Certificates~1, 2, 3, 4, and~7 from Appendix~\ref{app:certificates}.}
 \label{fig:feasibility}
 \end{figure}
 
-Figure~\ref{fig:feasibility} illustrates the exact geometric partition on $\Delta_2$ ($d = 3, K = 2$) together with the tight universal envelope, the Matthews-Winter Lemma~7 violation band, and our exact rational certificates at $d = 4, K = 2$.
+Figure~\ref{fig:feasibility} illustrates the exact geometric partition on $\Delta_2$ ($d = 3, K = 2$) together with the universal bounds, the Matthews-Winter Lemma~10 violation region, and our exact rational certificates at $d = 4, K = 2$.
 
 \section{Exact Minimal Maximally Entangled Catalyst Dimension}
 \label{sec:catalysis}
 
 We now apply Theorem~\ref{thm:main-rank1} to maximally entangled PPT catalysis $\Phi_C \otimes \Phi_K \xrightarrow{\PPT} \Phi_C \otimes \rho_\lambda$, where $C \in \Z_{\ge 1}$ is the Schmidt rank of the catalyst $\Phi_C$.
 Since $\Phi_C \otimes \Phi_K \cong \Phi_{CK}$ and $\Phi_C \otimes \rho_\lambda$ has Schmidt vector $\lambda \otimes u_C$ of Schmidt rank $Cd$, Theorem~\ref{thm:main-rank1} implies that catalytic dilution with $\Phi_C$ is feasible if and only if $T_1(CK; \lambda \otimes u_C) \le 1$.
-Remarkably, the threshold index $c^*$ scales linearly with $C$, leaving the excess parameter $\delta$ completely invariant under catalysis.
+The threshold index $c^*$ scales linearly with $C$, leaving the excess parameter $\delta$ invariant under maximally entangled catalysis.
 
-\begin{theorem}[Catalysis scaling law and exact minimal catalyst dimension]
+\begin{theorem}[Catalysis scaling law and exact minimal maximally entangled catalyst dimension]
 \label{thm:catalysis}
 Let $K \ge 2$, $d \ge 1$, and $\rho_\lambda$ be a pure state with sorted positive Schmidt amplitudes $0 < x_1 \le \dots \le x_d$ ($\sum_{i=1}^d x_i^2 = 1$).
 For every integer catalyst dimension $C \ge 1$:
@@ -753,7 +781,7 @@ For every integer catalyst dimension $C \ge 1$:
   C\bigl(K - 2^{S_{1/2}(\lambda)}\bigr) \ge \delta(K;\lambda).
   \end{equation}
 
-  \item \textbf{Exact minimal catalyst dimension and boundary impossibility:}
+  \item \textbf{Exact minimal maximally entangled catalyst dimension and boundary impossibility:}
   \begin{itemize}
     \item If $2^{S_{1/2}(\lambda)} < K$, then catalytic dilution is feasible for all $C \ge C_{\min}(K;\lambda)$ and infeasible for all $1 \le C < C_{\min}(K;\lambda)$, where
     \begin{equation}
@@ -764,15 +792,15 @@ For every integer catalyst dimension $C \ge 1$:
     (If $\rho_\lambda = \Phi_K$, then $d = K$, $\delta = 0$, $2^{S_{1/2}} = K$, and $C_{\min} = 1$ trivially.)
   \end{itemize}
 
-  \item \textbf{Exact $\Theta((K - 2^{S_{1/2}(\lambda)})^{-1})$ catalyst divergence:}
-  Along any family of pure states $\rho_{\lambda(t)}$ of fixed Schmidt rank $d > K$ with uniformly bounded minimum Schmidt coefficient $\lambda_1(t) \ge \eta > 0$ approaching the R\'enyi-$1/2$ boundary $2^{S_{1/2}(\lambda(t))} \uparrow K$, we have the two-sided quantitative scaling
+  \item \textbf{Exact $\Theta((K - 2^{S_{1/2}(\lambda)})^{-1})$ divergence under uniform minimum-amplitude lower bound:}
+  Along any family of pure states $\rho_{\lambda(t)}$ of fixed Schmidt rank $d > K$ with uniformly bounded minimum Schmidt coefficient $\lambda_1(t) \ge \eta > 0$ approaching $2^{S_{1/2}(\lambda(t))} \uparrow K$, we have the two-sided quantitative scaling
   \begin{equation}
   \label{eq:Cmin-divergence}
   \frac{d(d - K)\,\eta}{K\bigl(K - 2^{S_{1/2}(\lambda(t))}\bigr)}
   \;\le\; C_{\min}\bigl(K;\lambda(t)\bigr) \;\le\;
   1 + \frac{d}{K - 2^{S_{1/2}(\lambda(t))}},
   \end{equation}
-  establishing exact $\Theta((K - 2^{S_{1/2}(\lambda)})^{-1})$ divergence of the minimal catalyst dimension.
+  establishing exact $\Theta((K - 2^{S_{1/2}(\lambda)})^{-1})$ divergence of $C_{\min}(K;\lambda(t))$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -798,12 +826,12 @@ Multiplying by $\sqrt{C} > 0$, cancelling $q\,x_{m+1}$ from both sides, and divi
 \label{eq:cat-cancel}
 A(m) \le (K + m - d)\,x_{m+1}.
 \end{equation}
-Observe two immediate consequences of~\eqref{eq:cat-cancel}:
+Observe two consequences of~\eqref{eq:cat-cancel}:
 \begin{itemize}
   \item If $m = d - K$ (which satisfies $m \ge 1$ since $d > K$), then the right-hand side of~\eqref{eq:cat-cancel} is $0$ whereas $A(d - K) > 0$, so~\eqref{eq:cat-cancel} fails for every $q \in \{1, \dots, C - 1\}$.
   \item For $m \in \{1 + d - K, \dots, d - 1\}$,~\eqref{eq:cat-cancel} is independent of $q$ and coincides identically with the original threshold condition~\eqref{eq:cstar-cond} for $(K, \lambda)$.
 \end{itemize}
-Hence, if some $m \in \{1 + d - K, \dots, d - 1\}$ satisfies~\eqref{eq:cstar-cond}, the smallest index $r = Cm + q$ satisfying~\eqref{eq:cat-cancel} occurs at the smallest such $m$ (namely $m = c^*(K;\lambda)$) and at $q = 0$ (which is valid because $c^*(K;\lambda) \ge 1 + d - K$ implies $C\,c^*(K;\lambda) \ge 1 + C(d - K)$); if no such $m$ exists, then $c^*(K;\lambda) = d$ and no $r \le Cd - 1$ satisfies~\eqref{eq:cat-cancel}, so $c^*(CK;\lambda\otimes u_C) = Cd = C\,c^*(K;\lambda)$.
+Hence, if some $m \in \{1 + d - K, \dots, d - 1\}$ satisfies~\eqref{eq:cstar-cond}, the smallest index $r = Cm + q$ satisfying~\eqref{eq:cat-cancel} occurs at the smallest such $m$ (namely $m = c^*(K;\lambda)$) and at $q = 0$ (valid because $c^*(K;\lambda) \ge 1 + d - K$ implies $C\,c^*(K;\lambda) \ge 1 + C(d - K)$); if no such $m$ exists, then $c^*(K;\lambda) = d$ and no $r \le Cd - 1$ satisfies~\eqref{eq:cat-cancel}, so $c^*(CK;\lambda\otimes u_C) = Cd = C\,c^*(K;\lambda)$.
 In both cases $c^*(CK;\lambda\otimes u_C) = C\,c^*(K;\lambda)$.
 
 Writing $c^* = c^*(K;\lambda)$ and $m^* = K + c^* - d$, we have
@@ -812,9 +840,9 @@ CK + C c^* - Cd = C m^*,
 \qquad
 \tilde{A}(C c^*) = \sqrt{C}\,A(c^*),
 \qquad
-\tilde{B}(C c^*) := \sum_{j=1}^{C c^*} y_j^2 = C \cdot \frac{B(c^*)}{C} = B(c^*).
+\tilde{B}(C c^*) := \sum_{j=1}^{C c^*} y_j^2 = C \cdot \frac{B(c^*)}{C} = B(c^*),
 \]
-Consequently,
+whence
 \[
 \delta(CK; \lambda \otimes u_C)
 = \frac{\tilde{A}(C c^*)^2}{C m^*} - \tilde{B}(C c^*)
@@ -833,98 +861,107 @@ C^2 K\,2^{S_{1/2}(\lambda)} - 1 + C K\,\delta(K;\lambda) \le C^2 K^2 - 1
 establishing~\eqref{eq:cat-iff}.
 
 Part~(3) follows directly from~\eqref{eq:cat-iff}: when $2^{S_{1/2}(\lambda)} < K$, dividing by $K - 2^{S_{1/2}(\lambda)} > 0$ gives $C \ge \delta(K;\lambda)/(K - 2^{S_{1/2}(\lambda)})$, whose smallest positive integer solution is~\eqref{eq:Cmin-formula}.
-When $2^{S_{1/2}(\lambda)} \ge K$ and $\rho_\lambda \neq \Phi_K$, we must have $d > K$ (since $d < K$ implies $2^{S_{1/2}(\lambda)} \le d < K$, and $d = K$ with $2^{S_{1/2}(\lambda)} = K$ holds only when all $x_i$ are equal, i.e., $\rho_\lambda = \Phi_K$).
+When $2^{S_{1/2}(\lambda)} \ge K$ and $\rho_\lambda \neq \Phi_K$, we must have $d > K$ (since $d < K$ implies $2^{S_{1/2}(\lambda)} \le d < K$, and $d = K$ with $2^{S_{1/2}(\lambda)} = K$ holds only when $\rho_\lambda = \Phi_K$).
 By Lemma~\ref{lem:theta-strict}(3), $d > K$ implies $\delta(K;\lambda) > 0$, so $C(K - 2^{S_{1/2}(\lambda)}) \le 0 < \delta(K;\lambda)$ for all $C \ge 1$.
 
-For~(4), Lemma~\ref{lem:theta-strict}(3) gives the lower bound $\delta(K;\lambda) \ge \frac{d(d-K)}{K}\lambda_1 \ge \frac{d(d-K)\eta}{K}$.
+For~(4), Lemma~\ref{lem:theta-strict}(3) gives $\delta(K;\lambda) \ge \frac{d(d-K)}{K}\lambda_1 \ge \frac{d(d-K)\eta}{K}$.
 For the upper bound, since $m^* \ge 1$, $B(c^*) > 0$, and $A(c^*)^2 \le 2^{S_{1/2}(\lambda)} \le d$, we have $\delta(K;\lambda) = A(c^*)^2/m^* - B(c^*) < d$.
 Substituting both bounds into~\eqref{eq:Cmin-formula} yields~\eqref{eq:Cmin-divergence}.
 \end{proof}
+
+\begin{remark}[Necessity of the nondegeneracy hypothesis $\lambda_1(t) \ge \eta > 0$]
+\label{rem:bounded-cat-family}
+Unrestricted boundary divergence fails when $\lambda_1(t) \to 0$: the lower bound $\lambda_1(t) \ge \eta > 0$ in Theorem~\ref{thm:catalysis}(4) cannot be omitted.
+For example, take $K = 2, d = 3$ with normalized amplitudes $x(t) = N(t)^{-1/2}(4t^2,\, 5(1 - t),\, 5(1 + t))$ as $t \downarrow 0$, where $N(t) = 50 + 50 t^2 + 16 t^4$.
+For all sufficiently small $t > 0$, we have $c^* = 2$, $2 - 2^{S_{1/2}(\lambda(t))} = (20 t^2 + 16 t^4)/N(t) \downarrow 0$, and $\delta(2;\lambda(t)) = 40 t^2(1 - t)/N(t)$, so $\delta/(2 - 2^{S_{1/2}}) = 40(1 - t)/(20 + 16 t^2) \uparrow 2$ from below and $C_{\min}(2;\lambda(t)) = 2$ identically along the entire family despite $2^{S_{1/2}(\lambda(t))} \uparrow 2$.
+\end{remark}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig2_catalyst_staircase.pdf}
 \caption{(a)~Exact catalytic SDP value $T(CK;\lambda \otimes u_C)$ as a function of catalyst dimension $C$ for Certificates~2 ($C_{\min} = 2$), 3 ($C_{\min} = 3$), and~5 ($C_{\min} = 2$), with circled minimal feasible integers and an inset showing Certificate~4 hitting $T(224;\lambda\otimes u_{112}) = 1$ identically at $C_{\min} = 112$.
-(b)~Log-log catalyst-dimension staircase $C_{\min}(2;\lambda_t)$ for the one-parameter family $x(t) \propto (1, 1, 1, t)$ approaching $2^{S_{1/2}} = 2$, confirming the exact $\Theta((K - 2^{S_{1/2}})^{-1})$ divergence of Theorem~\ref{thm:catalysis}(4) alongside Certificates~2, 3, and~4.}
+(b)~Log-log catalyst-dimension staircase $C_{\min}(2;\lambda_t)$ for the nondegenerate one-parameter family $x(t) \propto (1, 1, 1, t)$ ($\lambda_1(t) \ge \eta > 0$) approaching $2^{S_{1/2}} = 2$, illustrating the exact $\Theta((K - 2^{S_{1/2}})^{-1})$ divergence of Theorem~\ref{thm:catalysis}(4) alongside Certificates~2, 3, and~4.}
 \label{fig:catalysis}
 \end{figure}
 
-Figure~\ref{fig:catalysis} visualizes the exact catalytic crossings of Certificates~2, 3, 4, and~5 (including the exact integer threshold $T(224) = 1$ at $C_{\min} = 112$ in Certificate~4) and the $\Theta((K - 2^{S_{1/2}})^{-1})$ staircase divergence.
+Figure~\ref{fig:catalysis} displays the exact catalytic crossings of Certificates~2, 3, 4, and~5 (including the exact integer hit $T(224) = 1$ at $C_{\min} = 112$ in Certificate~4) and the $\Theta((K - 2^{S_{1/2}})^{-1})$ staircase along a nondegenerate family.
 
-\begin{remark}[Rationality of explicit catalytic channels]
+\begin{remark}[Rationality of explicit catalytic output density operators]
 \label{rem:cat-rational}
 Although individual catalytic Schmidt amplitudes $y_a = x_i/\sqrt{C}$ involve $\sqrt{C}$, every entry of $\rho_{\lambda \otimes u_C}$, $M^*_{\mathrm{cat}}$, $P^*_{\mathrm{cat}}$, and $G^*_{\mathrm{cat}}$ depends exclusively on pairwise products $y_a y_b = x_i x_j / C$ and the scaled threshold product $K' \theta^*_{\mathrm{cat}} y_a = K \theta^* x_i$ (since $K' = CK$, $\theta^*_{\mathrm{cat}} = \theta^*/\sqrt{C}$, and $y_a = x_i/\sqrt{C}$).
-Consequently, whenever $x \in \Q^d$, the entire $(Cd)^2 \times (Cd)^2$ catalytic PPT channel operator $G^*_{\mathrm{cat}}$ is \emph{purely rational} over $\Q$, enabling zero-float exact rational verification of the full $64 \times 64$ catalytic channel in Certificate~2.
+Consequently, whenever $x \in \Q^d$, the entire $(Cd)^2 \times (Cd)^2$ catalytic prepared output density operator $G^*_{\mathrm{cat}}$ is purely rational over $\Q$, enabling zero-float exact rational verification of the full $64 \times 64$ catalytic output state in Certificate~2.
 \end{remark}
 
 \section{Computational and Formal Verification}
 \label{sec:verification}
 
-To eliminate any possibility of algebraic, numerical, or sign errors across all dimension regimes and explicit PPT channel constructions, our public MIT repository (\url{https://github.com/lluiseriksson/matthews-winter-ppt-rank1}) implements four independent verification layers executed in continuous integration:
+To provide independent computational and formal regression checks across all dimension regimes, explicit PPT channel constructions, and rational certificates, our public MIT repository (\url{https://github.com/lluiseriksson/matthews-winter-ppt-rank1}) implements four verification layers executed in continuous integration:
 
 \begin{enumerate}
   \item \textbf{Zero-float exact $\Q$ arithmetic (\texttt{verify/verify\_zero\_float.py}):}
   Passes an automated AST audit with \texttt{(0, 0, 0)} floating-point literals, calls, or imports.
-  Certifies all seven exact rational certificates (Appendix~\ref{app:certificates}) over \texttt{fractions.Fraction}, including exact $LDL^T$ positive-semidefiniteness and rank verification of $M^*$ for all seven certificates and exact $LDL^T$ PSD verification of the full $d^2 \times d^2$ channel operators $G^*$, $(K+1)(G^*)^\pt - \rho_\lambda^\pt$, and $(K-1)(G^*)^\pt + \rho_\lambda^\pt$ for Certificate~1 ($16 \times 16$), Certificate~2 at $C = 2$ ($64 \times 64$ catalytic channel), and Certificate~6 ($4 \times 4$).
-  All rational values reported in this manuscript are checked for exact string parity against \texttt{verify/certificates.json}.
+  Certifies all seven exact rational certificates (Appendix~\ref{app:certificates}) over \texttt{fractions.Fraction}, including exact $LDL^T$ positive-semidefiniteness and rank verification of the full $d \times d$ matrix $M^*$ for all seven certificates and exact $LDL^T$ PSD verification of the full $(Cd)^2 \times (Cd)^2$ prepared output density operator $G^*$ and both PPT matrices $(CK+1)(G^*)^\pt - \rho^\pt$ and $(CK-1)(G^*)^\pt + \rho^\pt$ for Certificate~1 ($16 \times 16$), Certificate~2 at $C = 2$ ($64 \times 64$ catalytic state), and Certificate~6 ($4 \times 4$).
 
-  \item \textbf{50-digit arbitrary-precision cross-checks (\texttt{verify/hp\_check.py}):}
-  Independently recomputes all seven certificates and full eigenvalue spectra of $M^*$, $G^*$, and both PPT-preservation operators at 60-digit internal precision in \texttt{mpmath} (reporting 50 verified decimal digits, \texttt{HP\_ALL\_PASS}).
+  \item \textbf{80-digit working-precision cross-checks (\texttt{verify/hp\_check.py}):}
+  Independently determines $c^*$ in 80-digit \texttt{mpmath} arithmetic (without reading $c^*$ from JSON), recomputes all seven certificates, full $M^*$ matrices, and all catalytic crossing values, verifies agreement against exact rational values to absolute tolerance $< 10^{-55}$ (printing 50 verified decimal digits), and independently diagonalizes via \texttt{mpmath.eigsy} all three full output density operators $G^*$ and their two PPT operators: Certificate~1 ($16 \times 16$), Certificate~2 at $C = 2$ ($64 \times 64$ catalytic), and Certificate~6 ($4 \times 4$).
 
-  \item \textbf{Adversarial test suite (\texttt{tests/test\_suite.py}):}
-  Runs under \texttt{pytest -v -W error}, including negative controls verifying that perturbing $M^*$ breaks PSDness, that $C = C_{\min} - 1$ strictly fails $T \le 1$, that Matthews-Winter Lemma~7 fails on Certificate~3, that every nonzero $v \in [0,1]^2$ strictly loses to $Z^* = 0$ on Certificate~6, and that randomized full-rank dual feasible matrices $(W, u)$ across $d \in \{2, \dots, 7\}$ and $K \in \{2, 3, 4\}$ never exceed $T_1(K;\lambda)$.
+  \item \textbf{Regression and adversarial test suite (\texttt{tests/test\_suite.py}):}
+  Runs under \texttt{pytest -v -W error}, covering: (i)~zero-float AST audit and exact JSON regeneration parity; (ii)~certificate-scoped Appendix~\ref{app:certificates} parity checking every field of each certificate (including off-diagonal entries such as $M^*_{21} = -3/50$ in Certificate~6) within that certificate's own subsection; (iii)~downward diagonal perturbations $M^*_{ii} - 10^{-9}$ breaking PSDness along $v^*$ for all $d > K$ certificates; (iv)~catalysis infeasibility at $C = C_{\min} - 1$ for Certificates~2, 3, 4, and~5; (v)~Matthews-Winter Lemma~10 violation on Certificates~3 and~6; (vi)~finite-grid check of all 120 nonzero vectors in $\{0, 0.1, \dots, 1\}^2 \setminus \{(0, 0)\}$ for Certificate~6 (complementing the universal proof in Theorem~\ref{thm:main-rank1} and Lean declaration \texttt{cert6\_d2\_K3\_rank0\_obstruction}); (vii)~126 randomly sampled full-rank dual feasible pairs $(W, u)$ across $d \in \{2, \dots, 7\}$ and $K \in \{2, 3, 4\}$ (tolerance $10^{-12}$); and (viii)~explicit amplitude-replication checks of $c^*(CK;\lambda\otimes u_C) = C\,c^*(K;\lambda)$ for $C \in \{1, \dots, 5\}$.
 
   \item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization (\texttt{lean/}):}
-  Built with zero external dependencies (zero Mathlib) using \texttt{lake build {-}{-}wfail} and \texttt{lake env lean -DwarningAsError=true AuditAxioms.lean}.
-  Every single one of the 22 audited declarations depends \emph{exclusively} on the standard Lean axioms \texttt{propext} and \texttt{Quot.sound} (zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}).
-  Table~\ref{tab:lean-scope} maps each paper result to its exact Lean declaration and states the scope boundary transparently.
+  Built with zero external dependencies (zero Mathlib) using \texttt{lake build {-}{-}wfail}, followed by \texttt{lake env lean} with \texttt{-DwarningAsError=true} on \texttt{AuditAxioms.lean}.
+  All 24 audited declarations depend exclusively on the standard Lean axioms \texttt{propext} and \texttt{Quot.sound} (zero \texttt{sorryAx}, zero \texttt{Classical.choice}, zero \texttt{Lean.ofReduceBool}).
+  Table~\ref{tab:lean-scope} lists the exact proposition mechanized by each declaration alongside the analytic parts that remain outside Lean.
 \end{enumerate}
 
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{Honest Lean~4.36.0 pure-\texttt{Init} verification scope. All 22 audited declarations depend exclusively on \texttt{[propext, Quot.sound]} with zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero Mathlib.}
+\caption{Lean~4.36.0 pure-\texttt{Init} verification scope. All 24 audited declarations depend exclusively on \texttt{[propext, Quot.sound]} with zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero Mathlib.}
 \label{tab:lean-scope}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
 \toprule
-\textbf{Paper Result} & \textbf{Lean~4.36.0 Declaration(s)} & \textbf{Scope in Lean} \\
+\textbf{Paper Component} & \textbf{Lean~4.36.0 Declaration(s)} & \textbf{Exact Formalized Statement (over $\Q$)} \\
 \midrule
-Cauchy-Schwarz \& Schur PSD for $D - x x^T$ &
+Weighted Cauchy-Schwarz \& Schur PSD criterion &
 \texttt{Q.cauchy\_schwarz\_all\_dim},\newline \texttt{Q.schur\_psd\_all\_dim} &
-All $n \in \mathbb{N}$ over $\Q$ \\
+For all $n \in \mathbb{N}$ and $d_i > 0$, $(\sum x_i y_i)^2 \le (\sum x_i^2/d_i)(\sum d_i y_i^2)$ and $\sum x_i^2/d_i \le 1 \implies y^T(D - x x^T)y \ge 0$ \\
 \addlinespace[2pt]
-Lemma~\ref{lem:dual-reduction} (dual Steps~1 and~2) &
+Lemma~\ref{lem:dual-reduction} (conditional dual steps) &
 \texttt{dual\_step1\_drop\_u\_all\_dim},\newline \texttt{dual\_step2\_rank1\_dominator\_all\_dim} &
-All $d, K$ over $\Q$ (given $W_{ij} \le v_i v_j$) \\
+Termwise $u_{ij} \ge 0$ drop inequality and $\Delta(W, 0) \le \Delta_1(v)$ assuming $W_{ii} = v_i^2$ and $W_{ij} \le v_i v_j$ \\
 \addlinespace[2pt]
-Lemma~\ref{lem:theta-strict} ($\theta^* > x_{c^*}$, $\delta > 0$) &
-\texttt{theta\_strictly\_gt\_xc\_all\_dim},\newline \texttt{dual\_gap\_strictly\_pos\_all\_dim} &
-All $d > K \ge 2$ over $\Q$ \\
+Lemma~\ref{lem:theta-strict} (threshold strictness \& $\delta$ lower bound) &
+\texttt{theta\_strictly\_gt\_xc\_all\_dim},\newline
+\texttt{dual\_gap\_strictly\_pos\_all\_dim},\newline
+\texttt{delta\_lower\_bound\_all\_dim} &
+Algebraic implication $(m-1)x_c < A_{c-1} \implies x_c < A_c/m$; positivity of $\Delta_1(v^{(0)})$; direct proof $\frac{d(d-K)}{K}x_1^2 \le \theta A - B$ assuming $x_1 \le x_i \le \theta$ \\
 \addlinespace[2pt]
-Theorem~\ref{thm:primal-channel} (Schur sum $= 1$, $M^* \succeq 0$, $M^* v^* = 0$, primal $= T_1$) &
+Theorem~\ref{thm:primal-channel} (Schur sum, $M^* \succeq 0$, $M^* v^* = 0$, excess identity) &
 \texttt{primal\_diag\_sum\_eq\_one\_all\_dim},\newline
 \texttt{primal\_M\_psd\_all\_dim},\newline
 \texttt{primal\_d\_le\_K\_psd\_all\_dim},\newline
 \texttt{primal\_complementary\_slackness\_all\_dim},\newline
 \texttt{primal\_excess\_eq\_dual\_delta\_all\_dim} &
-All $d \ge 1, K \ge 2$ over $\Q$ \\
+$\sum x_i^2/d_i = 1$ ($d > K$), $y^T(\diag(d)-xx^T)y \ge 0$ ($d > K$ and $d \le K$), $((\diag(d)-xx^T)v^*)_i = 0$, and scalar identity $K(\theta A - B) = K(A^2 - m B)/m$ \\
 \addlinespace[2pt]
-Theorem~\ref{thm:bounds-cost} (lower \& upper bound identities) &
+Theorem~\ref{thm:bounds-cost} (bound identities) &
 \texttt{corrected\_lower\_bound\_identity},\newline
 \texttt{corrected\_upper\_bound\_identity} &
-All $K \ge 2$ over $\Q$ \\
+Scalar algebraic identities for $v = \mathbf{1}$ lower bound and diagonal-primal upper bound for all $K \ge 2$ \\
 \addlinespace[2pt]
-Theorem~\ref{thm:catalysis} (catalysis threshold \& boundary impossibility) &
+Theorem~\ref{thm:catalysis} (threshold cancellation \& feasibility iff) &
+\texttt{catalysis\_threshold\_cancellation\_all\_dim},\newline
 \texttt{catalysis\_threshold\_iff\_all\_dim},\newline
 \texttt{catalysis\_boundary\_impossibility} &
-All $C \ge 1, K \ge 2$ over $\Q$ \\
+$C A + q x \le (C(K+m-d)+q)x \iff A \le (K+m-d)x$; $T_{\mathrm{cat}} \le 1 \iff \delta \le C(K - S_{1/2})$; impossibility for $S_{1/2} \ge K, \delta > 0$ \\
 \addlinespace[2pt]
-Appendix~\ref{app:certificates} (Certificates 1 to 7) &
+Appendix~\ref{app:certificates} (7 rational certificates) &
 \texttt{cert1\_d4\_K2\_feasible} through\newline
 \texttt{cert7\_d4\_K2\_full\_saturation\_c4} &
-Exact rational verification (7 certs) \\
+Exact rational arithmetic checks for norm, threshold, $T$, catalytic crossings, Lemma~10 excess (Cert~3), and Cert~6 $M^*_{12} = -3/50$, $\det(M^*) = 27/2500 > 0$, plus $\forall (v_1, v_2) \neq (0,0)$, $\Delta_1 < 0$ \\
 \midrule
-\multicolumn{3}{@{}p{0.97\textwidth}@{}}{\footnotesize\emph{Scope boundary (proved analytically in Sections~\ref{sec:setup} to~\ref{sec:catalysis}, not mechanized in Lean):} real square roots $x_i = \sqrt{\lambda_i} \in \R_{>0}$ and $v_i = \sqrt{W_{ii}}$, reduction from general bipartite PPT channels to the $d^2$-variable SDP (Matthews-Winter Lemma~5 and Propositions~6 and~8), $2 \times 2$ minor inequality $|W_{ij}| \le \sqrt{W_{ii} W_{jj}}$ over $\R$, uniqueness of the rank-$1$ dual optimizer via~\eqref{eq:duality-gap-identity}, and full $16\times 16$ / $64\times 64$ / $4\times 4$ channel $LDL^T$ checks (certified over $\Q$ by \texttt{verify\_zero\_float.py}).} \\
+\multicolumn{3}{@{}p{0.97\textwidth}@{}}{\footnotesize\emph{Analytic scope not mechanized in Lean (proved in Sections~\ref{sec:setup} to~\ref{sec:catalysis}):} real square roots $x_i = \sqrt{\lambda_i} \in \R_{>0}$ and $v_i = \sqrt{W_{ii}}$; reduction from bipartite PPT channels to the $d^2$-variable SDP (Matthews-Winter Lemma~8 and Propositions~9 and~11); real PSD $2 \times 2$ minor inequality $|W_{ij}| \le \sqrt{W_{ii} W_{jj}}$; full SDP primal-dual duality and optimizer uniqueness via~\eqref{eq:duality-gap-identity}; full $c^*$ minimality induction connecting \texttt{catalysis\_threshold\_cancellation\_all\_dim} to $c^*(CK;\lambda\otimes u_C) = C c^*(K;\lambda)$; and full $16\times 16$, $64\times 64$, and $4\times 4$ output density operator $LDL^T$ checks (certified over $\Q$ in \texttt{verify\_zero\_float.py}).} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -935,32 +972,32 @@ Exact rational verification (7 certs) \\
 \label{app:certificates}
 
 Every certificate below has exact rational Schmidt amplitudes $x = (x_1, \dots, x_d) \in \Q^d$ with $\sum_{i=1}^d x_i^2 = 1$ (Pythagorean tuples), sorted $0 < x_1 \le \dots \le x_d$.
-All off-diagonal entries of $M^*$ are given uniformly by $M^*_{ij} = -x_i x_j/(K^2 - 1)$ ($i \neq j$), and all off-diagonal primal variables are $s^*_{ij} = x_i x_j/(K+1)$ and $a^*_{ij} = x_i x_j/(K-1)$ ($i > j$).
-Every rational number below matches \texttt{verify/certificates.json} digit for digit.
+All off-diagonal entries of $M^*$ are given uniformly by $M^*_{ij} = M^*_{ji} = -x_i x_j/(K^2 - 1)$ ($1 \le j < i \le d$), and all off-diagonal primal variables are $s^*_{ij} = x_i x_j/(K+1)$ and $a^*_{ij} = x_i x_j/(K-1)$ ($1 \le j < i \le d$).
+All rational quantities listed below are verified per certificate against \texttt{verify/certificates.json}.
 
-\subsection*{Certificate 1: Direct PPT Feasibility at $d = 4, K = 2$ (Full $16 \times 16$ Channel)}
+\subsection*{Certificate 1: Direct PPT Feasibility at $d = 4, K = 2$ (Full $16 \times 16$ Output State)}
 \begin{itemize}
   \item $d = 4$, $K = 2$, $x = (1/21,\, 2/21,\, 2/7,\, 20/21)$, $\lambda = (1/441,\, 4/441,\, 4/49,\, 400/441)$.
   \item $2^{S_{1/2}(\lambda)} = 841/441$, $c^* = 3$, $\theta^* = 3/7$, $\delta = 40/441$, $T(2;\lambda) = 1321/1323 < 1$.
-  \item $v^* = (1,\, 1,\, 1,\, 9/20)$, $\diag(M^*) = (17/1323,\, 32/1323,\, 8/147,\, 400/1323)$, $\sum x_i^2 / d_i = 1$, $\rank(M^*) = 3$.
-  \item Explicit $16 \times 16$ channel operator $G^* = P^* + \frac{2}{1323 \cdot 16} I_{16}$ certified over $\Q$: $\Tr(G^*) = 1$, $G^* \succ 0$ ($\rank = 16$), $3(G^*)^\pt - \rho_\lambda^\pt \succ 0$ ($\rank = 16$), and $(G^*)^\pt + \rho_\lambda^\pt \succ 0$ ($\rank = 16$).
+  \item $v^* = (1,\, 1,\, 1,\, 9/20)$, $\diag(M^*) = (17/1323,\, 32/1323,\, 8/147,\, 400/1323)$, $\sum_{i=1}^4 x_i^2 / d_i = 1$, $\rank(M^*) = 3$.
+  \item Explicit $16 \times 16$ prepared output density operator $G^* = P^* + \frac{2}{1323 \cdot 16} I_{16}$ certified over $\Q$: $\Tr(G^*) = 1$, $G^* \succ 0$ ($\rank = 16$), $3(G^*)^\pt - \rho_\lambda^\pt \succ 0$ ($\rank = 16$), and $(G^*)^\pt + \rho_\lambda^\pt \succ 0$ ($\rank = 16$).
 \end{itemize}
 
-\subsection*{Certificate 2: Pure PPT Catalysis with $C_{\min} = 2$ at $d = 4, K = 2$ (Full $64 \times 64$ Catalytic Channel)}
+\subsection*{Certificate 2: Pure PPT Catalysis with $C_{\min} = 2$ at $d = 4, K = 2$ (Full $64 \times 64$ Catalytic Output State)}
 \begin{itemize}
   \item $d = 4$, $K = 2$, $x = (1/26,\, 5/26,\, 5/26,\, 25/26)$, $\lambda = (1/676,\, 25/676,\, 25/676,\, 625/676)$.
   \item $2^{S_{1/2}(\lambda)} = 324/169 < 2$, $c^* = 3$, $\theta^* = 11/26$, $\delta = 35/338$, $T(2;\lambda) = 514/507 > 1$.
-  \item $v^* = (1,\, 1,\, 1,\, 11/25)$, $\diag(M^*) = (7/676,\, 85/2028,\, 85/2028,\, 625/2028)$, $\sum x_i^2 / d_i = 1$, $\rank(M^*) = 3$.
+  \item $v^* = (1,\, 1,\, 1,\, 11/25)$, $\diag(M^*) = (7/676,\, 85/2028,\, 85/2028,\, 625/2028)$, $\sum_{i=1}^4 x_i^2 / d_i = 1$, $\rank(M^*) = 3$.
   \item Catalysis threshold: $C^* = \delta/(2 - 2^{S_{1/2}}) = 5/4 \implies C_{\min} = 2$, with $T(2;\lambda) = 514/507 > 1$ at $C = 1$ and $T(4;\lambda \otimes u_2) = 831/845 < 1$ at $C = 2$.
-  \item Explicit $64 \times 64$ catalytic channel operator $G^*_{\mathrm{cat}}$ ($d_{\mathrm{eff}} = 8, K_{\mathrm{eff}} = 4, \rank(M^*_{\mathrm{cat}}) = 7$) certified over $\Q$: $\Tr(G^*_{\mathrm{cat}}) = 1$, $G^*_{\mathrm{cat}} \succ 0$, $5(G^*_{\mathrm{cat}})^\pt - (\Phi_2 \otimes \rho_\lambda)^\pt \succ 0$, and $3(G^*_{\mathrm{cat}})^\pt + (\Phi_2 \otimes \rho_\lambda)^\pt \succ 0$ (all of rank~$64$).
+  \item Explicit $64 \times 64$ catalytic prepared output density operator $G^*_{\mathrm{cat}}$ ($d_{\mathrm{eff}} = 8$, $K_{\mathrm{eff}} = 4$, $\rank(M^*_{\mathrm{cat}}) = 7$) certified over $\Q$: $\Tr(G^*_{\mathrm{cat}}) = 1$, $G^*_{\mathrm{cat}} \succ 0$, $5(G^*_{\mathrm{cat}})^\pt - (\Phi_2 \otimes \rho_\lambda)^\pt \succ 0$, and $3(G^*_{\mathrm{cat}})^\pt + (\Phi_2 \otimes \rho_\lambda)^\pt \succ 0$ (all of rank~$64$).
 \end{itemize}
 
-\subsection*{Certificate 3: Refutation of Matthews-Winter Lemma 7 and Catalysis with $C_{\min} = 3$}
+\subsection*{Certificate 3: Refutation of Matthews-Winter Lemma 10 and Catalysis with $C_{\min} = 3$}
 \begin{itemize}
   \item $d = 4$, $K = 2$, $x = (2/25,\, 3/25,\, 6/25,\, 24/25)$, $\lambda = (4/625,\, 9/625,\, 36/625,\, 576/625)$.
   \item $2^{S_{1/2}(\lambda)} = 49/25 < 2$, $c^* = 3$, $\theta^* = 11/25$, $\delta = 72/625$, $T(2;\lambda) = 1969/1875 > 1$.
   \item $v^* = (1,\, 1,\, 1,\, 11/24)$, $\diag(M^*) = (8/375,\, 19/625,\, 32/625,\, 192/625)$, $\sum_{i=1}^4 x_i^2 / d_i = 1$, and $\rank(M^*) = 3$.
-  \item Lemma~7 refutation: MW Lemma~7 claims $T(2;\lambda) \le 24/25$, violated by $1969/1875 - 24/25 = 169/1875 > 0$; Theorem~\ref{thm:bounds-cost} gives the valid upper bound $97/75 > 1969/1875$.
+  \item Lemma~10 refutation: MW Lemma~10 claims $T(2;\lambda) \le 24/25$, violated by $1969/1875 - 24/25 = 169/1875 > 0$; Theorem~\ref{thm:bounds-cost} gives the valid affine upper bound $97/75 > 1969/1875$.
   \item Catalysis threshold: $C^* = 72/25 \implies C_{\min} = 3$, with $T(4;\lambda \otimes u_2) = 9463/9375 > 1$ at $C = 2$ and $T(6;\lambda \otimes u_3) = 21857/21875 < 1$ at $C = 3$.
 \end{itemize}
 
@@ -968,7 +1005,7 @@ Every rational number below matches \texttt{verify/certificates.json} digit for 
 \begin{itemize}
   \item $d = 4$, $K = 2$, $x = (4/29,\, 4/29,\, 5/29,\, 28/29)$, $\lambda = (16/841,\, 16/841,\, 25/841,\, 784/841)$.
   \item $2^{S_{1/2}(\lambda)} = 1681/841 < 2$, $c^* = 3$, $\theta^* = 13/29$, $\delta = 112/841$, $T(2;\lambda) = 915/841 > 1$.
-  \item $v^* = (1,\, 1,\, 1,\, 13/28)$, $\diag(M^*) = (88/2523,\, 88/2523,\, 35/841,\, 784/2523)$, $\sum x_i^2 / d_i = 1$, $\rank(M^*) = 3$.
+  \item $v^* = (1,\, 1,\, 1,\, 13/28)$, $\diag(M^*) = (88/2523,\, 88/2523,\, 35/841,\, 784/2523)$, $\sum_{i=1}^4 x_i^2 / d_i = 1$, $\rank(M^*) = 3$.
   \item Exact integer threshold: $C^* = \delta/(2 - 2^{S_{1/2}}) = 112 = C_{\min}$, with
   \begin{align*}
   T(222;\lambda\otimes u_{111}) &= \frac{41447225}{41447003} > 1, \qquad
@@ -981,23 +1018,23 @@ Every rational number below matches \texttt{verify/certificates.json} digit for 
 \begin{itemize}
   \item $d = 5$, $K = 3$, $x = (1/14,\, 1/14,\, 5/14,\, 5/14,\, 6/7)$, $\lambda = (1/196,\, 1/196,\, 25/196,\, 25/196,\, 36/49)$.
   \item $2^{S_{1/2}(\lambda)} = 144/49 < 3$, $c^* = 4$ (strictly interior to $\{3, 4, 5\}$ with $m^* = 2$), $\theta^* = 3/7$, $\delta = 5/49$, $T(3;\lambda) = 199/196 > 1$.
-  \item $v^* = (1,\, 1,\, 1,\, 1,\, 1/2)$, $\diag(M^*) = (17/1568,\, 17/1568,\, 65/1568,\, 65/1568,\, 9/49)$, $\sum x_i^2 / d_i = 1$, $\rank(M^*) = 4$.
+  \item $v^* = (1,\, 1,\, 1,\, 1,\, 1/2)$, $\diag(M^*) = (17/1568,\, 17/1568,\, 65/1568,\, 65/1568,\, 9/49)$, with $\sum_{i=1}^5 x_i^2 / d_i = 1$ and $\rank(M^*) = 4$.
   \item Catalysis threshold: $C^* = 5/3 \implies C_{\min} = 2$, with $T(3;\lambda) = 199/196 > 1$ and $T(6;\lambda\otimes u_2) = 1709/1715 < 1$.
 \end{itemize}
 
-\subsection*{Certificate 6: Boundary Obstruction $d = 2 < K = 3$ (Unique Rank-0 Dual Optimizer, Full $4 \times 4$ Channel)}
+\subsection*{Certificate 6: Boundary Obstruction $d = 2 < K = 3$ (Unique Rank-0 Dual Optimizer, Full $4 \times 4$ Output State)}
 \begin{itemize}
   \item $d = 2$, $K = 3$, $x = (3/5,\, 4/5)$, $\lambda = (9/25,\, 16/25)$, $2^{S_{1/2}(\lambda)} = 49/25 < 3$.
-  \item $\delta = 0$, $T(3;\lambda) = 61/100 < 1$, unique dual optimizer $Z^* = 0$ ($v^* = (0, 0)$).
-  \item $\diag(M^*) = (9/100,\, 4/25)$, $M^*_{12} = -3/20$, $\sum x_i^2 / d_i = 2/3 < 1$, strictly positive definite ($\rank(M^*) = 2$).
-  \item Explicit $4 \times 4$ channel operator $G^* = P^* + \frac{39}{400} I_4$ certified over $\Q$: $\Tr(G^*) = 1$, $G^* \succ 0$, $4(G^*)^\pt - \rho_\lambda^\pt \succ 0$, and $2(G^*)^\pt + \rho_\lambda^\pt \succ 0$ (all of rank~$4$).
+  \item $\delta = 0$, $T(3;\lambda) = 61/100 < 1$, unique dual optimizer $Z^* = 0$ ($v^* = (0, 0)$) on $\C^2 \otimes \C^2$.
+  \item $\diag(M^*) = (9/100,\, 4/25)$, off-diagonal entry $M^*_{21} = M^*_{12} = -3/50$, determinant $\det(M^*) = 27/2500 > 0$, $\sum_{i=1}^2 x_i^2 / d_i = 2/3 < 1$, strictly positive definite ($\rank(M^*) = 2$).
+  \item Explicit $4 \times 4$ prepared output density operator $G^* = P^* + \frac{39}{400} I_4$ certified over $\Q$: $\Tr(G^*) = 1$, $G^* \succ 0$, $4(G^*)^\pt - \rho_\lambda^\pt \succ 0$, and $2(G^*)^\pt + \rho_\lambda^\pt \succ 0$ (all of rank~$4$).
 \end{itemize}
 
-\subsection*{Certificate 7: Full Saturation $c^* = d = 4$ at $K = 2$ (Repaired Corollary 12)}
+\subsection*{Certificate 7: Full Saturation $c^* = d = 4$ at $K = 2$ (Unconditional Corollary 15)}
 \begin{itemize}
   \item $d = 4$, $K = 2$, $x = (1/5,\, 2/5,\, 2/5,\, 4/5)$, $\lambda = (1/25,\, 4/25,\, 4/25,\, 16/25)$.
   \item $\frac{1}{K-1}\sum_{i=1}^3 x_i = 1 > 4/5 = x_4$, so $c^* = 4 = d$, $\theta^* = 9/10$, $2^{S_{1/2}(\lambda)} = 81/25$, $\delta = 31/50$.
-  \item $T(2;\lambda) = 56/25 = 2^{S_{1/2}(\lambda)} - 1$, $v^* = (1,\, 1,\, 1,\, 1)$, $\diag(M^*) = (8/75,\, 14/75,\, 14/75,\, 4/15)$, $\sum x_i^2 / d_i = 1$, $\rank(M^*) = 3$.
+  \item $T(2;\lambda) = 56/25 = 2^{S_{1/2}(\lambda)} - 1$, $v^* = (1,\, 1,\, 1,\, 1)$, $\diag(M^*) = (8/75,\, 14/75,\, 14/75,\, 4/15)$, $\sum_{i=1}^4 x_i^2 / d_i = 1$, $\rank(M^*) = 3$.
 \end{itemize}
 
 \begin{thebibliography}{99}
@@ -1009,13 +1046,13 @@ K.~Audenaert, M.~B. Plenio, and J.~Eisert,
 
 \bibitem{IshizakaPlenio2005}
 S.~Ishizaka and M.~B. Plenio,
-``Multi-particle entanglement manipulation under positive partial transpose preserving operations,''
+``Multiparticle entanglement manipulation under positive partial transpose preserving operations,''
 \emph{Phys.\ Rev.\ A} \textbf{71}, 052303 (2005).
 
 \bibitem{MatthewsWinter2008}
 W.~Matthews and A.~Winter,
 ``Pure-state transformations and catalysis under operations that completely preserve positivity of partial transpose,''
-\emph{Phys.\ Rev.\ A} \textbf{78}, 012317 (2008); arXiv:0801.4322v7.
+\emph{Phys.\ Rev.\ A} \textbf{78}, 012317 (2008); arXiv:0801.4322v2.
 
 \bibitem{MeleSenLami2026}
 F.~A. Mele, S.~Sen, and L.~Lami,
@@ -1024,7 +1061,7 @@ arXiv:2611.41528 (2026).
 
 \bibitem{Nielsen1999}
 M.~A. Nielsen,
-``Conditions for a class of entanglement manipulations,''
+``Conditions for a Class of Entanglement Transformations,''
 \emph{Phys.\ Rev.\ Lett.} \textbf{83}, 436 (1999).
 
 \bibitem{Rains2001}

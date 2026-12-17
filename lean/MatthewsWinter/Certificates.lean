@@ -43,12 +43,12 @@ theorem cert2_d4_K2_catalysis_Cmin2 :
   · rfl
   · rfl
 
-/-- Cert 3 (d=4, K=2, C*=72/25 -> C_min=3 + Refutation of Matthews-Winter Lemma 7):
+/-- Cert 3 (d=4, K=2, C*=72/25 -> C_min=3 + Refutation of Matthews-Winter Lemma 10):
     x = (2, 3, 6, 24)/25.
     T(2; lam) = 1969/1875 > 24/25 = (2^S12 - 1)/(K - 1) (excess 169/1875),
     while T(2; lam) <= 97/75 = ((K+1) 2^S12 - 2)/(K^2 - 1).
     Catalysis fails at C=2 (T = 9463/9375 > 1) and succeeds at C=3 (T = 21857/21875 < 1). -/
-theorem cert3_d4_K2_lemma7_refutation_Cmin3 :
+theorem cert3_d4_K2_lemma10_refutation_Cmin3 :
     let S12 := q 49 25
     let delta := q 72 625
     let T_val := q 1969 1875
@@ -115,11 +115,25 @@ theorem cert5_d5_K3_interior_c4_Cmin2 :
     For EVERY nonzero integer vector (v1, v2) != (0, 0),
     (3 v1 + 4 v2)^2 < 3 * (9 v1^2 + 16 v2^2), so Z* = 0 (rank 0) is strictly unique! -/
 theorem cert6_d2_K3_rank0_obstruction :
+    let m11 := q 9 100
+    let m22 := q 4 25
+    let m12 := neg (divPos (q 3 5 *q q 4 5) (ofNat 8) (ofNat_pos (by omega)))
     3 * 3 + 4 * 4 = 5 * 5 ∧
     divPos (ofNat 3 *q q 49 25 -q one) (ofNat 8) (ofNat_pos (by omega)) ≈ q 61 100 ∧
+    m12 ≈ neg (q 3 50) ∧
+    (m11 *q m22 -q m12 *q m12) ≈ q 27 2500 ∧
+    zero <q (m11 *q m22 -q m12 *q m12) ∧
     (∀ (v1 v2 : Int), (v1 ≠ 0 ∨ v2 ≠ 0) →
       (3 * v1 + 4 * v2) * (3 * v1 + 4 * v2) < 3 * (9 * v1 * v1 + 16 * v2 * v2)) := by
-  refine ⟨by omega, rfl, ?_⟩
+  intro m11 m22 m12
+  have hm12 : m12 ≈ neg (q 3 50) := rfl
+  have hdet_red : m11 *q m22 -q neg (q 3 50) *q neg (q 3 50) ≈ q 27 2500 := by
+    dsimp only [m11, m22, eqv, sub, add, neg, mul, q]; omega
+  have hdet : m11 *q m22 -q m12 *q m12 ≈ q 27 2500 :=
+    eqv_trans (sub_congr (eqv_refl _) (mul_congr hm12 hm12)) hdet_red
+  have hdet_pos : zero <q m11 *q m22 -q m12 *q m12 :=
+    lt_of_eqv_right (by dsimp only [lt, zero, ofNat, q]; omega : zero <q q 27 2500) (eqv_symm hdet)
+  refine ⟨by omega, rfl, hm12, hdet, hdet_pos, ?_⟩
   intro v1 v2 hnz
   have hid : 3 * (9 * v1 * v1 + 16 * v2 * v2) - (3 * v1 + 4 * v2) * (3 * v1 + 4 * v2) =
              2 * ((3 * v1 - 2 * v2) * (3 * v1 - 2 * v2)) + 24 * (v2 * v2) := by

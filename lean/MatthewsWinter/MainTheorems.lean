@@ -708,7 +708,7 @@ theorem corrected_lower_bound_identity (K : Nat) (hK : 2 ≤ K) (S12 : Q) :
     _ ≈ (S12 -q one) *q invPos (ofNat (K - 1)) (ofNat_pos hKm1) := one_mul _
 
 /--
-  Theorem 3B (Corrected Universal Upper Bound Identity, replacing MW Lemma 7):
+  Theorem 3B (Corrected Universal Upper Bound Identity, replacing MW Lemma 10):
     1/(K + 1) + (S12 - 1)/(K - 1) = ((K + 1) * S12 - 2)/(K^2 - 1).
 -/
 theorem corrected_upper_bound_identity (K : Nat) (hK : 2 ≤ K) (S12 : Q) :
@@ -896,5 +896,194 @@ theorem catalysis_boundary_impossibility (C K : Nat) (hC : 1 ≤ C) (hK : 2 ≤ 
     le_of_eqv_right (mul_le_mul_of_nonneg_left hKS_le (ofNat_nonneg C)) (mul_zero _)
   have hlt : zero <q zero := lt_of_lt_of_le hd (le_trans h1 hRHS_le)
   unfold lt at hlt; omega
+
+
+
+/--
+  Lemma 2B (All-Dimension Direct Positivity Lower Bound on delta = theta*A - B):
+  For any d > K >= 2, c in {1+d-K, ..., d}, positive x_1 <= x_i <= theta with m = K + c - d
+  and theta = A / m, we have
+    d(d - K) / K * x_1^2 <= theta * A - B = A^2 / m - B = delta.
+-/
+theorem delta_lower_bound_all_dim (d K c : Nat)
+    (hK : 0 < K) (hdK : K < d) (hcd : c ≤ d) (hdenom : 0 < K + c - d)
+    (x : Fin c → Q) (x1 : Q) (hx1 : zero <q x1)
+    (hx_ge : ∀ i, x1 ≤q x i)
+    (hx_le : ∀ i, x i ≤q divPos (finSum c x) (ofNat (K + c - d)) (ofNat_pos hdenom)) :
+    let m := K + c - d
+    let A := finSum c x
+    let B := finSum c (fun i => x i *q x i)
+    let theta := divPos A (ofNat m) (ofNat_pos hdenom)
+    divPos (ofNat (d * (d - K)) *q (x1 *q x1)) (ofNat K) (ofNat_pos hK) ≤q
+      theta *q A -q B := by
+  intro m A B theta
+  have hterm_le : ∀ i : Fin c, x1 *q (theta -q x i) ≤q x i *q (theta -q x i) := by
+    intro i
+    have hdiff : zero ≤q theta -q x i := (le_iff_sub_nonneg (x i) theta).mp (hx_le i)
+    exact mul_le_mul_of_nonneg_right (hx_ge i) hdiff
+  have hsum_le : finSum c (fun i => x1 *q (theta -q x i)) ≤q
+                 finSum c (fun i => x i *q (theta -q x i)) :=
+    finSum_le hterm_le
+  have hRHS_eq : finSum c (fun i => x i *q (theta -q x i)) ≈ theta *q A -q B := by
+    have h1 : finSum c (fun i => x i *q (theta -q x i)) ≈
+              finSum c (fun i => x i *q theta +q neg (x i *q x i)) :=
+      finSum_congr (fun i => left_distrib_sub (x i) theta (x i))
+    have h2 : finSum c (fun i => x i *q theta +q neg (x i *q x i)) ≈
+              finSum c (fun i => x i *q theta) +q finSum c (fun i => neg (x i *q x i)) :=
+      finSum_add _ _
+    have hneg : ∀ (n : Nat) (f : Fin n → Q), finSum n (fun i => neg (f i)) ≈ neg (finSum n f) := by
+      intro n f
+      induction n with
+      | zero => unfold finSum; exact eqv_refl _
+      | succ k ih =>
+        unfold finSum
+        exact eqv_trans (add_congr (ih (fun i => f i.castSucc)) (eqv_refl _))
+                        (eqv_symm (neg_add _ _))
+    have h3 : finSum c (fun i => x i *q theta) ≈ theta *q A :=
+      eqv_trans (eqv_symm (finSum_mul_right x theta)) (mul_comm A theta)
+    exact eqv_trans h1 (eqv_trans h2 (add_congr h3 (hneg c (fun i => x i *q x i))))
+  have hLHS_eq : finSum c (fun i => x1 *q (theta -q x i)) ≈
+                 x1 *q (ofNat c *q theta -q A) := by
+    have h1 : finSum c (fun i => x1 *q (theta -q x i)) ≈
+              x1 *q finSum c (fun i => theta -q x i) :=
+      eqv_symm (finSum_mul_left x1 _)
+    have hneg : ∀ (n : Nat) (f : Fin n → Q), finSum n (fun i => neg (f i)) ≈ neg (finSum n f) := by
+      intro n f
+      induction n with
+      | zero => unfold finSum; exact eqv_refl _
+      | succ k ih =>
+        unfold finSum
+        exact eqv_trans (add_congr (ih (fun i => f i.castSucc)) (eqv_refl _))
+                        (eqv_symm (neg_add _ _))
+    have h2 : finSum c (fun i => theta -q x i) ≈ ofNat c *q theta -q A :=
+      eqv_trans (finSum_add (fun _ => theta) (fun i => neg (x i)))
+                (add_congr (finSum_const theta) (hneg c x))
+    exact eqv_trans h1 (mul_congr (eqv_refl x1) h2)
+  have hA_eq : A ≈ ofNat m *q theta := by
+    unfold theta divPos
+    calc
+      A ≈ A *q one := eqv_symm (mul_one A)
+      _ ≈ A *q (invPos (ofNat m) (ofNat_pos hdenom) *q ofNat m) :=
+            mul_congr (eqv_refl A) (eqv_symm (invPos_mul_cancel _ _))
+      _ ≈ (A *q invPos (ofNat m) (ofNat_pos hdenom)) *q ofNat m := eqv_symm (mul_assoc _ _ _)
+      _ ≈ ofNat m *q (A *q invPos (ofNat m) (ofNat_pos hdenom)) := mul_comm _ _
+  have hc_split : ofNat c ≈ ofNat (d - K) +q ofNat m := by
+    have hnat : c = (d - K) + m := by omega
+    exact eqv_trans (by rw [hnat]; exact eqv_refl _) (ofNat_add (d - K) m)
+  have hcth_sub : ofNat c *q theta -q A ≈ ofNat (d - K) *q theta := by
+    calc
+      ofNat c *q theta -q A
+        ≈ (ofNat (d - K) +q ofNat m) *q theta +q neg (ofNat m *q theta) :=
+            add_congr (mul_congr hc_split (eqv_refl theta)) (neg_congr hA_eq)
+      _ ≈ (ofNat (d - K) *q theta +q ofNat m *q theta) +q neg (ofNat m *q theta) :=
+            add_congr (right_distrib _ _ _) (eqv_refl _)
+      _ ≈ ofNat (d - K) *q theta +q (ofNat m *q theta +q neg (ofNat m *q theta)) :=
+            add_assoc _ _ _
+      _ ≈ ofNat (d - K) *q theta +q zero := add_congr (eqv_refl _) (add_neg_cancel _)
+      _ ≈ ofNat (d - K) *q theta := add_zero _
+  have hstep1 : x1 *q (ofNat (d - K) *q theta) ≤q theta *q A -q B :=
+    le_of_eqv_left (eqv_symm (eqv_trans hLHS_eq (mul_congr (eqv_refl x1) hcth_sub)))
+      (le_of_eqv_right hsum_le hRHS_eq)
+  have hcx1_le_A : ofNat c *q x1 ≤q ofNat m *q theta := by
+    have h1 : finSum c (fun _ => x1) ≤q finSum c x := finSum_le hx_ge
+    exact le_of_eqv_left (eqv_symm (finSum_const x1)) (le_of_eqv_right h1 hA_eq)
+  have hdm_le_cK : d * m ≤ c * K := by
+    have hmi : (m : Int) = (K : Int) + (c : Int) - (d : Int) := by omega
+    have hprod_nn : (0 : Int) ≤ ((d : Int) - (c : Int)) * ((d : Int) - (K : Int)) :=
+      Int.mul_nonneg (by omega) (by omega)
+    have hid : (d : Int) * (m : Int) + ((d : Int) - (c : Int)) * ((d : Int) - (K : Int)) = (c : Int) * (K : Int) := by
+      rw [hmi, Int.mul_sub, Int.mul_add, Int.sub_mul, Int.mul_sub, Int.mul_sub]
+      have a1 : (d : Int) * (c : Int) = (c : Int) * (d : Int) := Int.mul_comm _ _
+      have a2 : (d : Int) * (K : Int) = (K : Int) * (d : Int) := Int.mul_comm _ _
+      have a3 : (c : Int) * (K : Int) = (K : Int) * (c : Int) := Int.mul_comm _ _
+      omega
+    have hle_int : ((d * m : Nat) : Int) ≤ ((c * K : Nat) : Int) := by
+      rw [Int.natCast_mul, Int.natCast_mul]; omega
+    exact Int.ofNat_le.mp hle_int
+  have hdm_q : ofNat (d * m) *q x1 ≤q ofNat (c * K) *q x1 := by
+    apply mul_le_mul_of_nonneg_right _ (le_of_lt hx1)
+    dsimp only [le, ofNat]; omega
+  have hmulK : ofNat (c * K) *q x1 ≤q ofNat (m * K) *q theta := by
+    have h1 := mul_le_mul_of_nonneg_left hcx1_le_A (ofNat_nonneg K)
+    have hl : ofNat (c * K) *q x1 ≈ ofNat K *q (ofNat c *q x1) := by
+      unfold eqv mul ofNat; simp only [Int.natCast_mul]; ac_rfl
+    have hr : ofNat K *q (ofNat m *q theta) ≈ ofNat (m * K) *q theta := by
+      unfold eqv mul ofNat; simp only [Int.natCast_mul]; ac_rfl
+    exact le_of_eqv_left hl (le_of_eqv_right h1 hr)
+  have hdx1_m : ofNat m *q (ofNat d *q x1) ≤q ofNat m *q (ofNat K *q theta) := by
+    have hcomb := le_trans hdm_q hmulK
+    have hl : ofNat m *q (ofNat d *q x1) ≈ ofNat (d * m) *q x1 := by
+      unfold eqv mul ofNat; simp only [Int.natCast_mul]; ac_rfl
+    have hr : ofNat (m * K) *q theta ≈ ofNat m *q (ofNat K *q theta) := by
+      unfold eqv mul ofNat; simp only [Int.natCast_mul]; ac_rfl
+    exact le_of_eqv_left hl (le_of_eqv_right hcomb hr)
+  have hdx1_le_Kth : ofNat d *q x1 ≤q ofNat K *q theta := by
+    have hsub := (le_iff_sub_nonneg _ _).mp hdx1_m
+    have hfact : ofNat m *q (ofNat K *q theta) -q ofNat m *q (ofNat d *q x1) ≈
+                 ofNat m *q (ofNat K *q theta -q ofNat d *q x1) :=
+      eqv_symm (left_distrib_sub _ _ _)
+    exact (le_iff_sub_nonneg _ _).mpr (mul_nonneg_cancel_left (ofNat_pos hdenom) (le_of_eqv_right hsub hfact))
+  have hcoef_nn : zero ≤q x1 *q ofNat (d - K) := mul_nonneg (le_of_lt hx1) (ofNat_nonneg (d - K))
+  have hstep2_raw := mul_le_mul_of_nonneg_left hdx1_le_Kth hcoef_nn
+  have hl2 : ofNat (d * (d - K)) *q (x1 *q x1) ≈ (x1 *q ofNat (d - K)) *q (ofNat d *q x1) := by
+    unfold eqv mul ofNat; simp only [Int.natCast_mul]; ac_rfl
+  have hr2 : (x1 *q ofNat (d - K)) *q (ofNat K *q theta) ≈ ofNat K *q (x1 *q (ofNat (d - K) *q theta)) := by
+    unfold eqv mul ofNat; simp only [Int.natCast_mul]; ac_rfl
+  have hstep2 : ofNat (d * (d - K)) *q (x1 *q x1) ≤q ofNat K *q (theta *q A -q B) :=
+    le_trans (le_of_eqv_left hl2 (le_of_eqv_right hstep2_raw hr2))
+             (mul_le_mul_of_nonneg_left hstep1 (ofNat_nonneg K))
+  have hdiv := mul_le_mul_of_nonneg_right hstep2 (le_of_lt (invPos_pos (ofNat K) (ofNat_pos hK)))
+  have hcancelK : (ofNat K *q (theta *q A -q B)) *q invPos (ofNat K) (ofNat_pos hK) ≈ theta *q A -q B := by
+    calc
+      (ofNat K *q (theta *q A -q B)) *q invPos (ofNat K) (ofNat_pos hK)
+        ≈ (theta *q A -q B) *q (ofNat K *q invPos (ofNat K) (ofNat_pos hK)) := by
+            unfold eqv mul; simp only [Int.natCast_mul]; ac_rfl
+      _ ≈ (theta *q A -q B) *q one := mul_congr (eqv_refl _) (mul_invPos_cancel _ _)
+      _ ≈ theta *q A -q B := mul_one _
+  exact le_of_eqv_right hdiv hcancelK
+
+/--
+  Theorem 4C (Catalytic Threshold Cancellation Equivalence, All C >= 1, K >= 2, d > K):
+  For any r = C*m + q with m >= d - K and q >= 0, cancelling q * x on both sides and
+  dividing by C >= 1 shows that the catalytic threshold inequality at r is equivalent
+  to the original threshold inequality A <= (K + m - d) * x (independent of q).
+-/
+theorem catalysis_threshold_cancellation_all_dim (C K d m q : Nat)
+    (hC : 0 < C) (A x : Q) :
+    (ofNat C *q A +q ofNat q *q x ≤q (ofNat C *q ofNat (K + m - d) +q ofNat q) *q x) ↔
+    (A ≤q ofNat (K + m - d) *q x) := by
+  have hRHS : (ofNat C *q ofNat (K + m - d) +q ofNat q) *q x ≈
+              (ofNat C *q (ofNat (K + m - d) *q x)) +q (ofNat q *q x) :=
+    eqv_trans (right_distrib _ _ _) (add_congr (mul_assoc _ _ _) (eqv_refl _))
+  constructor
+  · intro hle
+    have h1 : ofNat C *q A +q ofNat q *q x ≤q
+              ofNat C *q (ofNat (K + m - d) *q x) +q ofNat q *q x :=
+      le_of_eqv_right hle hRHS
+    have hsub : zero ≤q (ofNat C *q (ofNat (K + m - d) *q x) +q ofNat q *q x) -q
+                        (ofNat C *q A +q ofNat q *q x) :=
+      (le_iff_sub_nonneg _ _).mp h1
+    have hdrop : (ofNat C *q (ofNat (K + m - d) *q x) +q ofNat q *q x) -q
+                 (ofNat C *q A +q ofNat q *q x) ≈
+                 ofNat C *q (ofNat (K + m - d) *q x) -q ofNat C *q A := by
+      unfold sub
+      calc
+        (ofNat C *q (ofNat (K + m - d) *q x) +q ofNat q *q x) +q neg (ofNat C *q A +q ofNat q *q x)
+          ≈ (ofNat C *q (ofNat (K + m - d) *q x) +q ofNat q *q x) +q
+            (neg (ofNat C *q A) +q neg (ofNat q *q x)) := add_congr (eqv_refl _) (neg_add _ _)
+        _ ≈ (ofNat C *q (ofNat (K + m - d) *q x) +q neg (ofNat C *q A)) +q
+            (ofNat q *q x +q neg (ofNat q *q x)) := add_rearr4 _ _ _ _
+        _ ≈ (ofNat C *q (ofNat (K + m - d) *q x) +q neg (ofNat C *q A)) +q zero :=
+              add_congr (eqv_refl _) (add_neg_cancel _)
+        _ ≈ ofNat C *q (ofNat (K + m - d) *q x) +q neg (ofNat C *q A) := add_zero _
+    have hfact : ofNat C *q (ofNat (K + m - d) *q x) -q ofNat C *q A ≈
+                 ofNat C *q (ofNat (K + m - d) *q x -q A) :=
+      eqv_symm (left_distrib_sub _ _ _)
+    exact (le_iff_sub_nonneg _ _).mpr
+      (mul_nonneg_cancel_left (ofNat_pos hC) (le_of_eqv_right hsub (eqv_trans hdrop hfact)))
+  · intro hle
+    have hm := mul_le_mul_of_nonneg_left hle (ofNat_nonneg C)
+    have ha := add_le_add hm (le_refl (ofNat q *q x))
+    exact le_of_eqv_right ha (eqv_symm hRHS)
 
 end MatthewsWinter

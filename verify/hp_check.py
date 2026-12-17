@@ -1,121 +1,214 @@
 #!/usr/bin/env python3
 """
-High-precision (60-digit working precision, 50 printed digits) mpmath verification
-for the Matthews-Winter Rank-One Conjecture resolution.
-Independently reconstructs all 7 certificates from verify/certificates.json,
-verifies 60-digit eigenvalues of M*, full G*, (K+1)G^Gamma - rho^Gamma, and
-(K-1)G^Gamma + rho^Gamma, and verifies complementary slackness and catalytic thresholds.
+Layer 2: Independent 80-digit working-precision mpmath verification
+(certifying < 10^-55 error against exact rational values, reporting 50 verified digits)
+for all 7 certificates, all catalytic crossings, and all three full output density
+operators (Cert 1 16x16, Cert 2 catalytic 64x64 at C=2, and Cert 6 4x4).
 """
 
+from __future__ import annotations
+
 import json
-import os
 from fractions import Fraction
+from pathlib import Path
+
 import mpmath as mp
 
-mp.mp.dps = 60
-TOL = mp.mpf("1e-45")
+mp.mp.dps = 80
+TOL = mp.mpf("1e-55")
+REPO = Path(__file__).resolve().parent.parent
+CERT_PATH = REPO / "verify" / "certificates.json"
 
 
-def to_mpf(s):
+def frac_to_mpf(s: str) -> mp.mpf:
     f = Fraction(s)
     return mp.mpf(f.numerator) / mp.mpf(f.denominator)
 
 
-def verify_cert_hp(name, cert):
-    K = cert["K"]
-    d = cert["d"]
-    x = [to_mpf(v) for v in cert["x"]]
-    lam = [to_mpf(v) for v in cert["lambda"]]
-    assert mp.fabs(sum(lam) - mp.mpf(1)) < TOL
-
-    S = sum(x)
-    S12 = S * S
-    assert mp.fabs(S12 - to_mpf(cert["two_pow_S12"])) < TOL
-
-    base = (K * S12 - 1) / (K * K - 1)
-    c_star = cert["c_star"]
+def independent_c_star_mp(x_mp: list[mp.mpf], K: int) -> int:
+    """Independently determine c* in 80-digit mpmath arithmetic (without reading JSON c_star)."""
+    d = len(x_mp)
     if d <= K:
-        theta = None
-        delta = mp.mpf(0)
-        T_hp = base
-        v_star = [mp.mpf(0)] * d
-        d_vec = [K * xi * xi for xi in x]
+        return 0
+    c_min = 1 + d - K
+    for c in range(c_min, d):
+        m = K + c - d
+        lhs = mp.fsum(x_mp[:c])
+        rhs = mp.mpf(m) * x_mp[c]
+        if lhs <= rhs + mp.mpf("1e-70"):
+            return c
+    return d
+
+
+def build_channel_matrices_mp(K: int, x_mp: list[mp.mpf], C: int = 1):
+    """Build exact (Cd)^2 x (Cd)^2 matrices G*, (CK+1)(G*)^Gamma - rho^Gamma, (CK-1)(G*)^Gamma + rho^Gamma."""
+    d = len(x_mp)
+    d_eff = C * d
+    K_eff = C * K
+    # Pairwise products y_a y_b = x_i x_j / C (purely rational when x is rational)
+    base_idx = [a // C for a in range(d_eff)]
+    # Determine c*_eff directly from sorted y_a (independent of scaling theorem)
+    sqrtC = mp.sqrt(mp.mpf(C))
+    y_mp = [x_mp[base_idx[a]] / sqrtC for a in range(d_eff)]
+    c_eff = independent_c_star_mp(y_mp, K_eff)
+
+    if d_eff > K_eff:
+        m_eff = K_eff + c_eff - d_eff
+        A_eff = mp.fsum(y_mp[:c_eff])
+        B_eff = mp.fsum(v * v for v in y_mp[:c_eff])
+        theta_eff = A_eff / mp.mpf(m_eff)
+        delta_eff = (A_eff * A_eff) / mp.mpf(m_eff) - B_eff
+        d_vec = [
+            mp.mpf(K_eff) * theta_eff * y_mp[a] if a < c_eff else mp.mpf(K_eff) * y_mp[a] * y_mp[a]
+            for a in range(d_eff)
+        ]
     else:
-        A = sum(x[:c_star])
-        B = sum(xi * xi for xi in x[:c_star])
-        denom = K + c_star - d
-        theta = A / denom
-        assert mp.fabs(theta - to_mpf(cert["theta_star"])) < TOL
-        delta = (A * A - denom * B) / denom
-        assert mp.fabs(delta - to_mpf(cert["delta"])) < TOL
-        T_hp = base + (K * delta) / (K * K - 1)
-        v_star = [mp.mpf(1) if i < c_star else theta / x[i] for i in range(d)]
-        d_vec = [K * theta * x[i] if i < c_star else K * x[i] * x[i] for i in range(d)]
+        delta_eff = mp.mpf(0)
+        d_vec = [mp.mpf(K_eff) * y_mp[a] * y_mp[a] for a in range(d_eff)]
 
-    assert mp.fabs(T_hp - to_mpf(cert["T"])) < TOL
+    S12_eff = mp.fsum(y_mp) ** 2
+    T_eff = (mp.mpf(K_eff) * S12_eff - 1 + mp.mpf(K_eff) * delta_eff) / mp.mpf(K_eff * K_eff - 1)
 
-    # Build M* in 60-digit mpmath and verify spectrum via mp.eigsy
-    M = mp.matrix(d, d)
-    for i in range(d):
-        for j in range(d):
-            val = -x[i] * x[j]
-            if i == j:
-                val += d_vec[i]
-            M[i, j] = val / (K * K - 1)
+    dim = d_eff * d_eff
+    G = mp.matrix(dim, dim)
+    G_pt = mp.matrix(dim, dim)
+    rho_pt = mp.matrix(dim, dim)
 
-    evals = sorted(mp.eigsy(M, eigvals_only=True))
-    min_ev = evals[0]
-    if d < K:
-        assert min_ev > mp.mpf("1e-10"), f"{name}: expected strictly PD, got min_ev={min_ev}"
-    else:
-        assert mp.fabs(min_ev) < TOL, f"{name}: expected zero min eig, got {min_ev}"
-        assert evals[1] > mp.mpf("1e-10"), f"{name}: expected rank d-1, got ev[1]={evals[1]}"
+    def idx(a: int, b: int) -> int:
+        return a * d_eff + b
 
-    # Check M* v* = 0 in 60-digit precision
-    v_col = mp.matrix(v_star)
-    mv = M * v_col
-    mv_norm = mp.sqrt(sum(mv[i] * mv[i] for i in range(d)))
-    assert mv_norm < TOL, f"{name}: ||M* v*|| = {mv_norm}"
+    # M* block on {|aa>} and off-diagonal blocks on {|ab>, |ba>}
+    denom = mp.mpf(K_eff * K_eff - 1)
+    for a in range(d_eff):
+        for b in range(d_eff):
+            yab = (x_mp[base_idx[a]] * x_mp[base_idx[b]]) / mp.mpf(C)
+            # rho^Gamma_{(a,b),(b,a)} = y_a y_b
+            rho_pt[idx(a, b), idx(b, a)] = yab
+            if a == b:
+                m_aa = (d_vec[a] - yab) / denom
+                G[idx(a, a), idx(a, a)] = m_aa
+                G_pt[idx(a, a), idx(a, a)] = m_aa
+            else:
+                m_ab = -yab / denom
+                G[idx(a, a), idx(b, b)] = m_ab
+                G_pt[idx(a, b), idx(b, a)] = m_ab
+                # Off-diagonal (s*_{ab} + a*_{ab})/2 = K_eff * y_a y_b / (K_eff^2 - 1)
+                off_ab = (mp.mpf(K_eff) * yab) / denom
+                G[idx(a, b), idx(a, b)] = off_ab
+                G_pt[idx(a, b), idx(a, b)] = off_ab
 
-    # Verify full channel 16x16 / 4x4 spectrum when present (and 64x64 for cert2)
-    extra_msg = ""
-    if "full_channel_16x16" in cert or "full_channel_4x4" in cert:
-        N = d * d
-        pad = (mp.mpf(1) - T_hp) / N
-        G = mp.matrix(N, N)
-        for a in range(d):
-            for b in range(d):
-                if a == b:
-                    G[a * d + a, a * d + a] = M[a, a] + pad
-                else:
-                    G[a * d + a, b * d + b] = M[a, b]
-                    G[a * d + b, a * d + b] = (K * x[a] * x[b]) / (K * K - 1) + pad
-        G_pt = mp.matrix(N, N)
-        rho_pt = mp.matrix(N, N)
-        for a in range(d):
-            for b in range(d):
-                rho_pt[a * d + b, b * d + a] = x[a] * x[b]
-                for c in range(d):
-                    for dd in range(d):
-                        G_pt[a * d + b, c * d + dd] = G[a * d + dd, c * d + b]
-        ev_G = sorted(mp.eigsy(G, eigvals_only=True))
-        ev_P = sorted(mp.eigsy((K + 1) * G_pt - rho_pt, eigvals_only=True))
-        ev_M = sorted(mp.eigsy((K - 1) * G_pt + rho_pt, eigvals_only=True))
-        assert ev_G[0] >= -TOL
-        assert ev_P[0] >= -TOL
-        assert ev_M[0] >= -TOL
-        extra_msg = f" | min_ev(G*)={mp.nstr(ev_G[0], 10)} min_ev(P+)={mp.nstr(ev_P[0], 10)} min_ev(P-)={mp.nstr(ev_M[0], 10)}"
+    pad = (mp.mpf(1) - T_eff) / mp.mpf(dim)
+    for p in range(dim):
+        G[p, p] += pad
+        G_pt[p, p] += pad
 
-    print(f"{name}: T(K;lam) = {mp.nstr(T_hp, 50)}{extra_msg}")
+    P_upper = mp.mpf(K_eff + 1) * G_pt - rho_pt
+    P_lower = mp.mpf(K_eff - 1) * G_pt + rho_pt
+    return T_eff, c_eff, G, P_upper, P_lower
 
 
-def main():
-    json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "certificates.json")
-    with open(json_path, "r", encoding="utf-8") as fh:
-        certs = json.load(fh)
-    for name, cert in sorted(certs.items()):
-        verify_cert_hp(name, cert)
-    print("HP_ALL_PASS")
+def main() -> None:
+    certs = json.loads(CERT_PATH.read_text(encoding="utf-8"))
+    print(f"MPMATH_WORKING_DPS={mp.mp.dps} CERT_TOL={mp.nstr(TOL, 3)}")
+
+    for cname, cdata in certs.items():
+        K = int(cdata["K"])
+        d = int(cdata["d"])
+        x_mp = [frac_to_mpf(s) for s in cdata["x"]]
+
+        # Normalization check
+        norm_sq = mp.fsum(v * v for v in x_mp)
+        assert abs(norm_sq - 1) < TOL, f"{cname}: norm_sq error"
+
+        # Independent c* computation
+        c_star = independent_c_star_mp(x_mp, K)
+        assert c_star == int(cdata["c_star"]), f"{cname}: c* mismatch {c_star} != {cdata['c_star']}"
+
+        S12 = mp.fsum(x_mp) ** 2
+        assert abs(S12 - frac_to_mpf(cdata["two_pow_S12"])) < TOL
+
+        if d > K:
+            m_star = K + c_star - d
+            A = mp.fsum(x_mp[:c_star])
+            B = mp.fsum(v * v for v in x_mp[:c_star])
+            theta = A / mp.mpf(m_star)
+            delta = (A * A) / mp.mpf(m_star) - B
+            assert abs(theta - frac_to_mpf(cdata["theta_star"])) < TOL
+            d_vec = [
+                mp.mpf(K) * theta * x_mp[i] if i < c_star else mp.mpf(K) * x_mp[i] * x_mp[i]
+                for i in range(d)
+            ]
+        else:
+            delta = mp.mpf(0)
+            d_vec = [mp.mpf(K) * x_mp[i] * x_mp[i] for i in range(d)]
+
+        assert abs(delta - frac_to_mpf(cdata["delta"])) < TOL
+        T_val = (mp.mpf(K) * S12 - 1 + mp.mpf(K) * delta) / mp.mpf(K * K - 1)
+        assert abs(T_val - frac_to_mpf(cdata["T"])) < TOL
+
+        # Build full d x d M* and verify every entry and full spectrum
+        M = mp.matrix(d, d)
+        denom = mp.mpf(K * K - 1)
+        for i in range(d):
+            for j in range(d):
+                val = -x_mp[i] * x_mp[j]
+                if i == j:
+                    val += d_vec[i]
+                M[i, j] = val / denom
+                assert abs(M[i, j] - frac_to_mpf(cdata["M_matrix"][i][j])) < TOL
+
+        evs_M, _ = mp.eigsy(M)
+        if d < K:
+            assert evs_M[0] > mp.mpf("1e-3"), f"{cname}: expected strictly PD M*"
+        else:
+            assert abs(evs_M[0]) < TOL and evs_M[1] > mp.mpf("1e-4")
+
+        # Check all catalytic crossing values if present
+        for key, val in cdata.items():
+            if key.startswith("T_at_C"):
+                C_int = int(key[len("T_at_C"):])
+                T_cat = (
+                    mp.mpf(C_int * C_int * K) * S12 - 1 + mp.mpf(C_int * K) * delta
+                ) / mp.mpf(C_int * C_int * K * K - 1)
+                assert abs(T_cat - frac_to_mpf(val)) < TOL, f"{cname}.{key} mismatch"
+
+        # Verify full output density operators (16x16, 64x64 catalytic, 4x4)
+        ch_msg = ""
+        if "full_channel_16x16" in cdata:
+            T_eff, _, G, Pu, Pl = build_channel_matrices_mp(K, x_mp, C=1)
+            assert abs(T_eff - frac_to_mpf(cdata["full_channel_16x16"]["T_eff"])) < TOL
+            tr_G = mp.fsum(G[i, i] for i in range(G.rows))
+            assert abs(tr_G - 1) < TOL
+            eG, _ = mp.eigsy(G)
+            eU, _ = mp.eigsy(Pu)
+            eL, _ = mp.eigsy(Pl)
+            assert eG[0] > 0 and eU[0] > 0 and eL[0] > 0
+            ch_msg = f" | 16x16 min_ev(G*,P+,P-)=({mp.nstr(eG[0], 10)}, {mp.nstr(eU[0], 10)}, {mp.nstr(eL[0], 10)})"
+        elif "full_catalytic_channel_64x64" in cdata:
+            T_eff, c_eff, G, Pu, Pl = build_channel_matrices_mp(K, x_mp, C=2)
+            assert c_eff == 2 * c_star
+            assert abs(T_eff - frac_to_mpf(cdata["full_catalytic_channel_64x64"]["T_eff"])) < TOL
+            tr_G = mp.fsum(G[i, i] for i in range(G.rows))
+            assert abs(tr_G - 1) < TOL
+            eG, _ = mp.eigsy(G)
+            eU, _ = mp.eigsy(Pu)
+            eL, _ = mp.eigsy(Pl)
+            assert eG[0] > 0 and eU[0] > 0 and eL[0] > 0
+            ch_msg = f" | 64x64_cat min_ev(G*,P+,P-)=({mp.nstr(eG[0], 10)}, {mp.nstr(eU[0], 10)}, {mp.nstr(eL[0], 10)})"
+        elif "full_channel_4x4" in cdata:
+            T_eff, _, G, Pu, Pl = build_channel_matrices_mp(K, x_mp, C=1)
+            assert abs(T_eff - frac_to_mpf(cdata["full_channel_4x4"]["T_eff"])) < TOL
+            tr_G = mp.fsum(G[i, i] for i in range(G.rows))
+            assert abs(tr_G - 1) < TOL
+            eG, _ = mp.eigsy(G)
+            eU, _ = mp.eigsy(Pu)
+            eL, _ = mp.eigsy(Pl)
+            assert eG[0] > 0 and eU[0] > 0 and eL[0] > 0
+            ch_msg = f" | 4x4 min_ev(G*,P+,P-)=({mp.nstr(eG[0], 10)}, {mp.nstr(eU[0], 10)}, {mp.nstr(eL[0], 10)})"
+
+        print(f"{cname}: T = {mp.nstr(T_val, 50)}{ch_msg}")
+
+    print("HP_ALL_PASS (80-dps working precision, <1e-55 error, 7/7 certs + 16x16/64x64/4x4 spectra)")
 
 
 if __name__ == "__main__":

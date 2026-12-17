@@ -150,7 +150,7 @@ def make_fig1(certs: dict) -> None:
         Line2D([0], [0], color="#155d9c", lw=2.4, label=r"LOCC boundary ($\lambda_{\min}=0$)"),
         Patch(facecolor="#f7d98c", edgecolor="#8f4f00", label=r"Direct PPT ($T(2)\leq 1$)"),
         Patch(facecolor="#f08a6c", edgecolor="#a61c1c", label=r"Catalytic PPT ($T(2)>1,\,2^{S_{1/2}}<2$)"),
-        Patch(facecolor="#e4e6eb", edgecolor="#666666", label=r"Forbidden ($2^{S_{1/2}} \geq 2$)"),
+        Patch(facecolor="#e4e6eb", edgecolor="#666666", label=r"Forbidden interior ($2^{S_{1/2}} \geq 2$)"),
     ]
     ax1.legend(
         handles=handles1,
@@ -193,19 +193,18 @@ def make_fig1(certs: dict) -> None:
     mw_lem7 = s_grid - 1.0
     ub_corr = (3.0 * s_grid - 2.0) / 3.0
 
-    s_viol = np.linspace(1.0, 2.0, 200)
     ax2.fill_between(
-        s_viol,
-        s_viol - 1.0,
-        (3.0 * s_viol - 2.0) / 3.0,
+        s_grid,
+        s_grid - 1.0,
+        (3.0 * s_grid - 2.0) / 3.0,
         color="#f8d7da",
-        alpha=0.55,
-        label=r"MW Lemma 7 violation band",
+        alpha=0.45,
+        label=r"MW Lemma 10 violation region ($T > 2^{S_{1/2}}-1$)",
     )
 
-    ax2.plot(s_grid, ub_corr, color="#6f2c91", lw=1.9, label=r"Thm. 3 upper bound $(3\cdot 2^{S_{1/2}}-2)/3$")
+    ax2.plot(s_grid, ub_corr, color="#6f2c91", lw=1.9, label=r"Thm. 3 affine upper bound $(3\cdot 2^{S_{1/2}}-2)/3$")
     ax2.plot(s_grid, lb, color="#155d9c", lw=1.8, label=r"Thm. 3 lower bound $\max(\frac{2\cdot 2^{S_{1/2}}-1}{3}, 2^{S_{1/2}}-1)$")
-    ax2.plot(s_grid, mw_lem7, color="#c0392b", lw=1.5, ls="--", label=r"Flawed MW Lemma 7 bound $2^{S_{1/2}}-1$")
+    ax2.plot(s_grid, mw_lem7, color="#c0392b", lw=1.5, ls="--", label=r"Flawed MW Lemma 10 bound $2^{S_{1/2}}-1$")
     ax2.axhline(1.0, color="#333333", lw=1.0, ls=":")
     ax2.text(3.56, 1.03, r"$T=1$ (PPT threshold)", ha="right", va="bottom", fontsize=8.4, color="#333333")
 
@@ -213,7 +212,7 @@ def make_fig1(certs: dict) -> None:
     cert_plot = [
         ("cert1_d4_K2_feasible", "Cert 1", "#1a7a3a", "o", (-68, -42)),
         ("cert2_d4_K2_catalysis_Cmin2", "Cert 2", "#d97706", "s", (-78, 8)),
-        ("cert3_d4_K2_catalysis_Cmin3_lemma7_refutation", "Cert 3", "#c0392b", "D", (-52, 42)),
+        ("cert3_d4_K2_catalysis_Cmin3_lemma10_refutation", "Cert 3", "#c0392b", "D", (-52, 42)),
         ("cert4_d4_K2_exact_integer_Cmin112", "Cert 4", "#6f2c91", "^", (34, -28)),
         ("cert7_d4_K2_full_saturation_c4", "Cert 7", "#111111", "P", (-54, 18)),
     ]
@@ -240,7 +239,7 @@ def make_fig1(certs: dict) -> None:
     ax2.set_ylabel(r"Exact dual SDP value $T(2;\lambda)$")
     ax2.grid(True, alpha=0.25, lw=0.6)
     ax2.legend(loc="upper left", frameon=True, facecolor="white", framealpha=0.94, edgecolor="#cccccc", fontsize=7.6)
-    ax2.set_title(r"(b) Exact bounds, Lemma 7 refutation, and Certs 1, 2, 3, 4, 7 ($K=2$)", pad=8)
+    ax2.set_title(r"(b) Bounds, Lemma 10 refutation, and Certs 1, 2, 3, 4, 7 ($K=2$)", pad=8)
 
     fig.tight_layout(w_pad=1.6)
     fig.savefig(FIG_DIR / "fig1_feasibility_regions.pdf", bbox_inches="tight")
@@ -269,7 +268,7 @@ def make_fig2(certs: dict) -> None:
     C_vals = np.arange(1, 9)
     specs = [
         ("cert2_d4_K2_catalysis_Cmin2", r"Cert 2 ($d=4, K=2, C_{\min}=2$)", "#d97706", "s"),
-        ("cert3_d4_K2_catalysis_Cmin3_lemma7_refutation", r"Cert 3 ($d=4, K=2, C_{\min}=3$)", "#c0392b", "D"),
+        ("cert3_d4_K2_catalysis_Cmin3_lemma10_refutation", r"Cert 3 ($d=4, K=2, C_{\min}=3$)", "#c0392b", "D"),
         ("cert5_d5_K3_interior_c4_Cmin2", r"Cert 5 ($d=5, K=3, C_{\min}=2$)", "#155d9c", "o"),
     ]
     for key, lbl, col, mk in specs:
@@ -341,7 +340,7 @@ def make_fig2(certs: dict) -> None:
     # Clean, non-overlapping label positions in open white space
     c_marks = [
         ("cert2_d4_K2_catalysis_Cmin2", "Cert 2", "#d97706", "s", (16, 18)),
-        ("cert3_d4_K2_catalysis_Cmin3_lemma7_refutation", "Cert 3", "#c0392b", "D", (-102, -22)),
+        ("cert3_d4_K2_catalysis_Cmin3_lemma10_refutation", "Cert 3", "#c0392b", "D", (-102, -22)),
         ("cert4_d4_K2_exact_integer_Cmin112", "Cert 4", "#6f2c91", "^", (16, 6)),
     ]
     for key, lbl, col, mk, offset in c_marks:

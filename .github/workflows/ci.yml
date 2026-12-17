@@ -43,7 +43,7 @@ jobs:
 
           allowed = {"propext", "Quot.sound"}
           lines = [ln.strip() for ln in Path("audit.out").read_text(encoding="utf-8").splitlines() if ln.strip()]
-          expected_count = 22
+          expected_count = 24
           parsed = 0
           for ln in lines:
               m = re.match(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$", ln)

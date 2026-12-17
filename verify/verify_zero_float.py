@@ -216,6 +216,7 @@ def exact_T_and_solution(K, x_list):
         "M_rank": m_rank,
         "M_strictly_pd": is_pd,
         "M_diag": [str(M[i][i]) for i in range(d)],
+        "M_matrix": [[str(M[i][j]) for j in range(d)] for i in range(d)],
         "v_star": [str(v) for v in v_star],
         "schur_sum": str(schur_sum),
         "_T_frac": T_val,
@@ -391,14 +392,14 @@ def build_all_certificates():
         "full_catalytic_channel_64x64": ch2,
     }
 
-    # Cert 3: Catalysis witness d=4, K=2, C*=72/25 -> C_min=3 + explicit refutation of MW Lemma 7
+    # Cert 3: Catalysis witness d=4, K=2, C*=72/25 -> C_min=3 + explicit refutation of MW Lemma 10
     c3_x = [Fraction(2, 25), Fraction(3, 25), Fraction(6, 25), Fraction(24, 25)]
     s3 = exact_T_and_solution(2, c3_x)
     assert s3["_T_frac"] == Fraction(1969, 1875)
     assert s3["_S12_frac"] == Fraction(49, 25)
-    mw_lemma7_claimed = (s3["_S12_frac"] - 1) / (2 - 1)
-    assert mw_lemma7_claimed == Fraction(24, 25)
-    assert s3["_T_frac"] > mw_lemma7_claimed  # Refutes Matthews-Winter Lemma 7!
+    mw_lemma10_claimed = (s3["_S12_frac"] - 1) / (2 - 1)
+    assert mw_lemma10_claimed == Fraction(24, 25)
+    assert s3["_T_frac"] > mw_lemma10_claimed  # Refutes Matthews-Winter Lemma 10!
     corrected_ub = ((2 + 1) * s3["_S12_frac"] - 2) / (2 * 2 - 1)
     assert corrected_ub == Fraction(97, 75)
     assert s3["_T_frac"] <= corrected_ub
@@ -410,11 +411,11 @@ def build_all_certificates():
     T3_C3 = eval_catalytic_T(2, s3, 3)
     assert T3_C2 == Fraction(9463, 9375) and T3_C2 > 1
     assert T3_C3 == Fraction(21857, 21875) and T3_C3 < 1
-    certs["cert3_d4_K2_catalysis_Cmin3_lemma7_refutation"] = {
+    certs["cert3_d4_K2_catalysis_Cmin3_lemma10_refutation"] = {
         k: v for k, v in s3.items() if not k.startswith("_")
     } | {
-        "mw_lemma7_claimed_ub": str(mw_lemma7_claimed),
-        "lemma7_excess": str(s3["_T_frac"] - mw_lemma7_claimed),
+        "mw_lemma10_claimed_ub": str(mw_lemma10_claimed),
+        "lemma10_excess": str(s3["_T_frac"] - mw_lemma10_claimed),
         "corrected_ub": str(corrected_ub),
         "C_star": str(C_star_3),
         "C_min": C_min_3,
@@ -474,6 +475,8 @@ def build_all_certificates():
     assert s6["c_star"] == 0
     assert s6["M_strictly_pd"] is True
     assert s6["_T_frac"] == Fraction(61, 100)
+    assert s6["_M"][0][1] == Fraction(-3, 50) and s6["_M"][1][0] == Fraction(-3, 50)
+    assert s6["_M"][0][0] * s6["_M"][1][1] - s6["_M"][0][1] ** 2 == Fraction(27, 2500)
     ch6 = verify_full_ppt_channel(3, c6_x, C=1)
     # Also verify that any nonzero dual rank-1 vector v=(1,0) or v=(1,1) yields strictly smaller dual objective
     # Delta(v) = ((x^T v)^2 - 3 sum x_i^2 v_i^2) / 8 < 0
@@ -486,7 +489,7 @@ def build_all_certificates():
         k: v for k, v in s6.items() if not k.startswith("_")
     } | {"full_channel_4x4": ch6}
 
-    # Cert 7: Full-saturation c*=d=4 case (d=4, K=2), verifying Corollary 12 unconditionally
+    # Cert 7: Full-saturation c*=d=4 case (d=4, K=2), verifying Corollary 15 unconditionally
     c7_x = [Fraction(1, 5), Fraction(2, 5), Fraction(2, 5), Fraction(4, 5)]
     s7 = exact_T_and_solution(2, c7_x)
     assert s7["c_star"] == 4
