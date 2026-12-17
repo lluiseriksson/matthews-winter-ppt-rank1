@@ -909,8 +909,8 @@ To provide independent computational and formal regression checks across all dim
   Runs under \texttt{pytest -v -W error}, covering: (i)~zero-float AST audit and exact JSON regeneration parity; (ii)~certificate-scoped Appendix~\ref{app:certificates} parity checking every field of each certificate (including off-diagonal entries such as $M^*_{21} = -3/50$ in Certificate~6) within that certificate's own subsection; (iii)~downward diagonal perturbations $M^*_{ii} - 10^{-9}$ breaking PSDness along $v^*$ for all $d > K$ certificates; (iv)~catalysis infeasibility at $C = C_{\min} - 1$ for Certificates~2, 3, 4, and~5; (v)~Matthews-Winter Lemma~10 violation on Certificates~3 and~6; (vi)~finite-grid check of all 120 nonzero vectors in $\{0, 0.1, \dots, 1\}^2 \setminus \{(0, 0)\}$ for Certificate~6 (complementing the universal proof in Theorem~\ref{thm:main-rank1} and Lean declaration \texttt{cert6\_d2\_K3\_rank0\_obstruction}); (vii)~126 randomly sampled full-rank dual feasible pairs $(W, u)$ across $d \in \{2, \dots, 7\}$ and $K \in \{2, 3, 4\}$ (tolerance $10^{-12}$); and (viii)~explicit amplitude-replication checks of $c^*(CK;\lambda\otimes u_C) = C\,c^*(K;\lambda)$ for $C \in \{1, \dots, 5\}$.
 
   \item \textbf{Pure-\texttt{Init} Lean~4.36.0 formalization (\texttt{lean/}):}
-  Built with zero external dependencies (zero Mathlib) using \texttt{lake build {-}{-}wfail} and warning-free compilation of \texttt{AuditAxioms.lean} via \texttt{-DwarningAsError=true}.
-  All 24 audited declarations depend exclusively on \texttt{propext} and \texttt{Quot.sound}, with zero \texttt{sorryAx}, zero \texttt{Classical.choice}, and zero \texttt{Lean.ofReduceBool}.
+  Built with zero external dependencies (zero Mathlib) using \texttt{lake build {-}{-}wfail} and strict warning-as-error checking of \texttt{AuditAxioms.lean}.
+  All 24 audited declarations depend only on the standard Lean axioms \texttt{propext} and \texttt{Quot.sound}, with no \texttt{sorryAx}, \texttt{Classical.choice}, or \texttt{Lean.ofReduceBool} dependencies.
   Table~\ref{tab:lean-scope} lists the exact proposition mechanized by each declaration alongside the analytic parts that remain outside Lean.
 \end{enumerate}
 
@@ -1018,7 +1018,8 @@ All rational quantities listed below are verified per certificate against \textt
 \begin{itemize}
   \item $d = 5$, $K = 3$, $x = (1/14,\, 1/14,\, 5/14,\, 5/14,\, 6/7)$, $\lambda = (1/196,\, 1/196,\, 25/196,\, 25/196,\, 36/49)$.
   \item $2^{S_{1/2}(\lambda)} = 144/49 < 3$, $c^* = 4$ (strictly interior to $\{3, 4, 5\}$ with $m^* = 2$), $\theta^* = 3/7$, $\delta = 5/49$, $T(3;\lambda) = 199/196 > 1$.
-  \item $v^* = (1,\, 1,\, 1,\, 1,\, 1/2)$, $\sum_{i=1}^5 x_i^2 / d_i = 1$, $\rank(M^*) = 4$, and $\diag(M^*) = (17/1568,\, 17/1568,\, 65/1568,\, 65/1568,\, 9/49)$.
+  \item $v^* = (1,\, 1,\, 1,\, 1,\, 1/2)$, $\sum_{i=1}^5 x_i^2 / d_i = 1$, and $\rank(M^*) = 4$.
+  \item $\diag(M^*) = (17/1568,\, 17/1568,\, 65/1568,\, 65/1568,\, 9/49)$.
   \item Catalysis threshold: $C^* = 5/3 \implies C_{\min} = 2$, with $T(3;\lambda) = 199/196 > 1$ and $T(6;\lambda\otimes u_2) = 1709/1715 < 1$.
 \end{itemize}
 
